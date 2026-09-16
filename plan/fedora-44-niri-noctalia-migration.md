@@ -370,12 +370,18 @@ The Fedora Niri package installs the session entry and starts Niri through its s
 
 ### Gate B
 
-- [ ] Niri appears in GDM.
-- [ ] Niri starts without a black screen.
-- [ ] Keyboard and pointer work.
-- [ ] A terminal opens.
-- [ ] Niri exits cleanly.
-- [ ] GNOME remains available as fallback.
+- [x] Niri appears in GDM.
+- [x] Niri starts without a black screen.
+- [x] Keyboard and pointer work.
+- [x] A terminal opens.
+- [x] Niri exits cleanly.
+- [x] GNOME remains available as fallback.
+
+> **Status 2026-09-16:** Niri 26.04 and Noctalia 5.1.0 are installed from Fedora
+> `updates`. The first session ran 23:19–23:28 and exited through the confirm
+> dialog. Niri pulled in alacritty, fuzzel, waybar and swaylock as weak
+> dependencies, and the stock config uses them. xwayland-satellite exited with
+> status 101 only at compositor shutdown; recheck X11 apps under Gate D.
 
 If the screen is black, switch to a TTY with `Ctrl+Alt+F3`, log in, and inspect:
 
