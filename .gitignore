@@ -1,0 +1,14 @@
+# Never commit credentials or generated state.
+**/*.secret
+**/*.token
+**/id_*
+**/.env
+private/
+
+# Noctalia GUI/runtime state is not source configuration.
+.local/state/noctalia/
+
+# Temporary and backup files.
+*.bak
+*.swp
+*~
