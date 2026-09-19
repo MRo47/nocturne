@@ -1,0 +1,11 @@
+// ~/.config/niri/config.kdl
+// Files are intentionally ordered: later settings may override earlier ones.
+// Packaged reference: /usr/share/doc/niri/default-config.kdl
+
+include "conf.d/input.kdl"
+include "conf.d/outputs.kdl"
+include "conf.d/layout.kdl"
+include "conf.d/misc.kdl"
+include "conf.d/rules.kdl"
+include "conf.d/startup.kdl"
+include "conf.d/binds.kdl"

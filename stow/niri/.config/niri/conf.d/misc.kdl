@@ -1,0 +1,10 @@
+// Top-level settings that are not input, layout, rules, startup or binds.
+// Carried over from the packaged default.
+
+hotkey-overlay {
+}
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+animations {
+}

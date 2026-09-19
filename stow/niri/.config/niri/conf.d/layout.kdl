@@ -1,0 +1,28 @@
+// Large, full-height columns biased toward 80–100% of the display.
+layout {
+    gaps 8
+    center-focused-column "always"
+    always-center-single-column
+
+    preset-column-widths {
+        proportion 0.66
+        proportion 0.80
+        proportion 1.00
+    }
+
+    default-column-width { proportion 0.80; }
+
+    preset-window-heights {
+        proportion 0.50
+        proportion 0.75
+        proportion 1.00
+    }
+
+    focus-ring {
+        width 2
+        active-color "#89b4fa"
+        inactive-color "#45475a"
+    }
+
+    border { off; }
+}

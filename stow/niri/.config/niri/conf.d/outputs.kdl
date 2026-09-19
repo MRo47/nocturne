@@ -1,0 +1,11 @@
+// Machine-specific output rules. Values from `niri msg outputs`.
+// See host/example/outputs.kdl for the shape on other machines.
+
+// Built-in panel: Lenovo 0x8AAF, 3072x1920, 310x200 mm.
+// The preferred mode is 60 Hz, so 120 Hz has to be requested explicitly.
+// Drop the mode line to fall back to 60 Hz on battery.
+output "eDP-1" {
+    mode "3072x1920@120.002"
+    scale 1.75
+    position x=0 y=0
+}

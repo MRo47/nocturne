@@ -1,0 +1,4 @@
+// Noctalia owns the bar, notifications, lock and launcher.
+// Do not also start waybar, mako, swaylock or another polkit agent.
+spawn-at-startup "noctalia"
+spawn-at-startup "udiskie" "--tray"

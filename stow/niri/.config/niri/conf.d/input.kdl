@@ -1,0 +1,21 @@
+// Input devices. Carried over from the packaged default.
+// An empty xkb section makes niri read the layout from localectl.
+input {
+    keyboard {
+        xkb {
+        }
+
+        numlock
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+    }
+
+    mouse {
+    }
+
+    trackpoint {
+    }
+}
