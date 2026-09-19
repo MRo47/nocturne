@@ -2,10 +2,10 @@
 // See host/example/outputs.kdl for the shape on other machines.
 
 // Built-in panel: Lenovo 0x8AAF, 3072x1920, 310x200 mm.
-// The preferred mode is 60 Hz, so 120 Hz has to be requested explicitly.
-// Drop the mode line to fall back to 60 Hz on battery.
+// Scale 2.0 gives a 1536x960 logical desktop.
+// Mode is left unset on purpose: niri then picks the preferred 60 Hz mode
+// rather than the 120 Hz one, to save battery.
 output "eDP-1" {
-    mode "3072x1920@120.002"
-    scale 1.75
+    scale 2.0
     position x=0 y=0
 }
