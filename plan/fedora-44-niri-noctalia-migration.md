@@ -226,6 +226,7 @@ GNU Stow provides a simple, inspectable mapping between the repository and the h
 │   │           ├── input.kdl
 │   │           ├── outputs.kdl
 │   │           ├── layout.kdl
+│   │           ├── misc.kdl
 │   │           ├── binds.kdl
 │   │           ├── rules.kdl
 │   │           └── startup.kdl
@@ -415,6 +416,7 @@ Use the main file only to compose the configuration:
 include "conf.d/input.kdl"
 include "conf.d/outputs.kdl"
 include "conf.d/layout.kdl"
+include "conf.d/misc.kdl"
 include "conf.d/rules.kdl"
 include "conf.d/startup.kdl"
 include "conf.d/binds.kdl"
@@ -564,6 +566,15 @@ Validate the deployed path:
 niri validate
 readlink -f "${HOME}/.config/niri/config.kdl"
 ```
+
+> **Status 2026-09-19:** Deployed and validated; `~/.config/niri` is a stow
+> symlink into this repo. The default config and the pre-stow directory are in
+> the USB backup. Deviations from §7.4: binds start from the full packaged set;
+> `Mod+Shift+Left/Right` keep monitor focus (column moves stay on `Mod+Ctrl`);
+> floating toggle moved to `Mod+Ctrl+V`; `Mod+T`/`Mod+Return` open foot,
+> `Mod+D` keeps fuzzel and `Ctrl+Alt+Delete` quits as Noctalia-independent
+> fallbacks; `Super+Alt+L` locks through Noctalia. `outputs.kdl` is empty
+> until measured with `niri msg outputs`.
 
 ---
 
