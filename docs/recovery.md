@@ -72,38 +72,39 @@ tar -C /tmp/restore -xf <usb>/migration-backup/fedora-44-pre-niri/config.tar.zst
 
 - `~/.ssh` — private keys and host config
 - `~/.local/share/keyrings` — GNOME keyring, the login keyring
-- `~/.var/app` — Flatpak application data: Signal, Obsidian, Planify,
-  TickTick and the rest
 
-The Zen browser profile is excluded entirely: it is 6.8 GB, and bookmarks,
-history, open tabs, saved passwords and extensions come back through
-Mozilla Sync instead. Restoring Zen means signing into the Mozilla account
-and letting it sync, then signing back into sites and reconfiguring
-extension settings. Flatpak caches are excluded too.
+Nothing else. Under a megabyte, because everything else on this machine is
+restored from somewhere that already holds it:
 
-Because nothing browser-related is in this archive, the Mozilla account
-credentials and its recovery key are what restore the browser. Keep them
-in the password manager, not here.
+| Data | Restored from |
+|---|---|
+| Zen browser: bookmarks, history, passwords, extensions | Mozilla Sync |
+| Obsidian notes | `github.com/MRo47/notes` |
+| Source code | GitHub, once every repo is pushed |
+| Flatpak apps: TickTick, Planify, Spotube, FeedFlow | Their own accounts |
+| App preferences (GIMP, Inkscape, kdenlive, …) | Reinstall and set again |
 
-The result is around 610 MB, most of it Signal.
+Known and accepted losses on a rebuild: site logins and cookies, browser
+extension settings, Zen's workspace layout, and Signal Desktop's local
+message history and attachments, since a re-linked desktop only pulls
+limited history from the phone.
+
+Because the browser is not in here, the Mozilla account credentials and its
+recovery key are what restore it. Keep them in the password manager.
+
+Not covered by this archive or by any remote: `~/Videos` (95 GB),
+`~/Pictures` (2.7 GB), and any repo in `~/dev` with unpushed commits.
+The media goes to a separate larger disk, handled outside this runbook.
+The repos are fixed by pushing them, not by backing them up.
 
 ### Create it
-
-Quit Signal and the other Flatpak apps first. Copying a database while it
-is being written produces an archive that restores to a corrupt profile.
-Zen can stay open; it is excluded.
 
 ```bash
 dest="/run/media/myron/myrons-usb/secrets/$(date +%F)"
 mkdir -p "${dest}"
 
 cd ~
-tar --numeric-owner \
-    --exclude='.var/app/*/cache' \
-    --exclude='.var/app/*/.cache' \
-    --exclude='.var/app/app.zen_browser.zen' \
-    --exclude='.var/app/io.github.zen_browser.zen' \
-    -cf - .ssh .local/share/keyrings .var/app \
+tar --numeric-owner -cf - .ssh .local/share/keyrings \
   | zstd -3 -T0 \
   | gpg --symmetric --cipher-algo AES256 \
         --s2k-mode 3 --s2k-digest-algo SHA512 --s2k-count 65011712 \
