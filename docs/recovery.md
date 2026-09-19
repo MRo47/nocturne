@@ -72,21 +72,26 @@ tar -C /tmp/restore -xf <usb>/migration-backup/fedora-44-pre-niri/config.tar.zst
 
 - `~/.ssh` — private keys and host config
 - `~/.local/share/keyrings` — GNOME keyring, the login keyring
-- `~/.mozilla` — Firefox profile
-- `~/.var/app` — Flatpak application data: the Zen browser profile, Signal,
-  Obsidian and the rest
+- `~/.var/app` — Flatpak application data: Signal, Obsidian, Planify,
+  TickTick and the rest
 
-Excluded on purpose: Flatpak caches, and Zen's per-site storage
-(`storage/default/https+++*`), which is several gigabytes of WhatsApp,
-Spotify and YouTube data that the sites rebuild after login. Extension
-storage and `storage/permanent` are kept, so extension settings survive.
-The cost of that exclusion: web app sessions such as WhatsApp Web log out
-and need their QR code scanned again.
+The Zen browser profile is excluded entirely: it is 6.8 GB, and bookmarks,
+history, open tabs, saved passwords and extensions come back through
+Mozilla Sync instead. Restoring Zen means signing into the Mozilla account
+and letting it sync, then signing back into sites and reconfiguring
+extension settings. Flatpak caches are excluded too.
+
+Because nothing browser-related is in this archive, the Mozilla account
+credentials and its recovery key are what restore the browser. Keep them
+in the password manager, not here.
+
+The result is around 610 MB, most of it Signal.
 
 ### Create it
 
-Quit Zen, Signal and any other Flatpak app first. Copying a database while
-it is being written produces an archive that restores to a corrupt profile.
+Quit Signal and the other Flatpak apps first. Copying a database while it
+is being written produces an archive that restores to a corrupt profile.
+Zen can stay open; it is excluded.
 
 ```bash
 dest="/run/media/myron/myrons-usb/secrets/$(date +%F)"
@@ -96,10 +101,9 @@ cd ~
 tar --numeric-owner \
     --exclude='.var/app/*/cache' \
     --exclude='.var/app/*/.cache' \
-    --exclude='.var/app/app.zen_browser.zen/.zen/*/storage/default/https+++*' \
-    --exclude='.var/app/app.zen_browser.zen/.zen/*/storage/temporary' \
-    --exclude='.var/app/app.zen_browser.zen/.zen/*/storage/to-be-removed' \
-    -cf - .ssh .mozilla .local/share/keyrings .var/app \
+    --exclude='.var/app/app.zen_browser.zen' \
+    --exclude='.var/app/io.github.zen_browser.zen' \
+    -cf - .ssh .local/share/keyrings .var/app \
   | zstd -3 -T0 \
   | gpg --symmetric --cipher-algo AES256 \
         --s2k-mode 3 --s2k-digest-algo SHA512 --s2k-count 65011712 \
