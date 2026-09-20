@@ -2,7 +2,7 @@
 
 # File manager. gvfs provides trash, network locations and removable media.
 # Themed by install/gtk-theme.sh (Orchis GTK, GulfGlass palette) and
-# install/icon-theme.sh (Tela-circle-blue-dark).
+# install/icon-theme.sh (McMojave-circle-blue-dark).
 nautilus
 gvfs
 

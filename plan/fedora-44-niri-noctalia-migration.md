@@ -211,7 +211,7 @@ GNU Stow provides a simple, inspectable mapping between the repository and the h
 │   ├── fonts.sh            JetBrainsMono Nerd Font
 │   ├── starship.sh         bash prompt binary
 │   ├── gtk-theme.sh        Orchis GTK, GulfGlass palette
-│   ├── icon-theme.sh       Tela-circle-blue
+│   ├── icon-theme.sh       McMojave-circle icons
 │   ├── services.sh
 │   └── verify.sh
 │

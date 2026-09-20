@@ -1,41 +1,44 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-# Install the Tela-circle icon theme.
+# Install the McMojave-circle icon theme.
 #
-# Tela-circle is not packaged for Fedora and publishes no release artifacts,
-# so it is installed from a pinned commit using upstream's own install.sh.
-# Same author and same pattern as install/gtk-theme.sh.
+# Not packaged for Fedora and publishes no release artifacts, so it is
+# installed from a pinned commit using upstream's own install.sh. Same author
+# and same pattern as install/gtk-theme.sh.
 #
-# Only the blue colour variant is built. Upstream's blue is #5677fc, which is
-# the folder colour the machine already ran with under McMojave-circle-blue,
-# and it stays readable against the GulfGlass surfaces where the orange accent
-# would fight the Orchis accent it sits next to.
+# The blue variant is the one this machine has always run. install.sh builds
+# the base, -light and -dark directories for it in one pass.
 #
 # Usage: install/icon-theme.sh [--dry-run] [--force]
 
-TELA_REPO="https://github.com/vinceliuice/Tela-circle-icon-theme.git"
-# Pinned commit. Bump deliberately: upstream rewrites install.sh's flags and
-# directory layout between releases, and TELA_ARGS below has to keep matching.
-TELA_COMMIT="ee3cf47bcb05c3d99a0860b54254d2ff3d1d2c69"
+MCMOJAVE_REPO="https://github.com/vinceliuice/McMojave-circle.git"
+# Pinned commit. Bump deliberately: upstream reshuffles install.sh's flags and
+# the per-variant directory layout between revisions.
+MCMOJAVE_COMMIT="a9e4b9b59d39970516f1bca182934fd727be4e1d"
 
-TELA_COLOR="blue"
-# The repository name refers to the circular *app* icons, which are the
-# default. Upstream's -c flag is a separate toggle that also rounds the folder
-# icons; add it here if the square folders ever look wrong next to Orchis.
-TELA_ARGS=("$TELA_COLOR")
+# -t blue   the colourful-folder set, giving McMojave-circle-blue*
+#
+# No -d: upstream's argument parser shifts once too often after the -t list, so
+# any option following it is swallowed and the next one errors out. Its
+# non-root default destination is already the directory we want.
+MCMOJAVE_ARGS=(-t blue)
 
-ICON_ROOT="${XDG_DATA_HOME:-${HOME}/.local/share}/icons"
-# install.sh emits three directories per colour. The base one carries the app,
-# device and mimetype icons; -light and -dark hold only the panel/action icons
-# that differ and symlink the rest back into the base, so all three are kept
-# even though gsettings names just the dark one.
-BASE_NAME="Tela-circle-${TELA_COLOR}"
+# Upstream hardcodes this path and does not consult XDG_DATA_HOME, so neither
+# do we; reading the variable here would just point the checks somewhere the
+# icons were never written.
+ICON_ROOT="${HOME}/.local/share/icons"
+
+# install.sh emits three directories for the variant. The base one carries the
+# icons; -light and -dark hold the recoloured parts and symlink the rest back
+# into the base with relative paths, so all three have to stay side by side.
+UPSTREAM_NAME="McMojave-circle"
+BASE_NAME="${UPSTREAM_NAME}-blue"
 THEME_NAME="${BASE_NAME}-dark"
 BASE_DIR="${ICON_ROOT}/${BASE_NAME}"
 THEME_DIR="${ICON_ROOT}/${THEME_NAME}"
 STAMP="${BASE_DIR}/.nocturne-version"
-STAMP_VALUE="${TELA_COMMIT}-${TELA_COLOR}"
+STAMP_VALUE="${MCMOJAVE_COMMIT}-${MCMOJAVE_ARGS[*]}"
 
 dry_run=0
 force=0
@@ -48,7 +51,7 @@ parse_args() {
         case "$1" in
             --dry-run) dry_run=1 ;;
             --force)   force=1 ;;
-            -h|--help) sed -n '3,16p' "$0"; exit 0 ;;
+            -h|--help) sed -n '3,13p' "$0"; exit 0 ;;
             *)         die "unknown argument: $1" ;;
         esac
         shift
@@ -64,6 +67,21 @@ require_tools() {
     [ "${#missing[@]}" -eq 0 ] || die "missing required tools: ${missing[*]}"
 }
 
+# Upstream seeds its theme list with the default variant before it parses any
+# arguments, so -t blue builds McMojave-circle* alongside the blue set that was
+# actually asked for. Nothing references it: the blue -light and -dark
+# directories symlink into McMojave-circle-blue, not into the default.
+prune_default_variant() {
+    local dir
+    for dir in "${ICON_ROOT}/${UPSTREAM_NAME}" \
+               "${ICON_ROOT}/${UPSTREAM_NAME}-light" \
+               "${ICON_ROOT}/${UPSTREAM_NAME}-dark"; do
+        [ -d "$dir" ] || continue
+        rm -rf "$dir"
+        log "removed unrequested variant $(basename "$dir")"
+    done
+}
+
 already_installed() {
     [ "$force" -eq 0 ] || return 1
     [ -f "$STAMP" ] || return 1
@@ -76,13 +94,14 @@ main() {
     require_tools
 
     if already_installed; then
-        log "${THEME_NAME} already installed from ${TELA_COMMIT}"
+        log "${THEME_NAME} already installed from ${MCMOJAVE_COMMIT}"
         return 0
     fi
 
     if [ "$dry_run" -eq 1 ]; then
-        log "would clone ${TELA_REPO} at ${TELA_COMMIT}"
-        log "would run ./install.sh ${TELA_ARGS[*]} -d ${ICON_ROOT}"
+        log "would clone ${MCMOJAVE_REPO} at ${MCMOJAVE_COMMIT}"
+        log "would run ./install.sh ${MCMOJAVE_ARGS[*]} into ${ICON_ROOT}"
+        log "would drop the ${UPSTREAM_NAME} variant that -t blue builds alongside"
         log "would set the icon theme to ${THEME_NAME}"
         return 0
     fi
@@ -92,19 +111,21 @@ main() {
     # shellcheck disable=SC2064
     trap "rm -rf '${tmp}'" EXIT
 
-    log "cloning Tela-circle at ${TELA_COMMIT}"
-    git -C "$tmp" init -q tela
-    git -C "${tmp}/tela" remote add origin "$TELA_REPO"
-    git -C "${tmp}/tela" fetch -q --depth 1 origin "$TELA_COMMIT"
-    git -C "${tmp}/tela" checkout -q FETCH_HEAD
+    log "cloning McMojave-circle at ${MCMOJAVE_COMMIT}"
+    git -C "$tmp" init -q mcmojave
+    git -C "${tmp}/mcmojave" remote add origin "$MCMOJAVE_REPO"
+    git -C "${tmp}/mcmojave" fetch -q --depth 1 origin "$MCMOJAVE_COMMIT"
+    git -C "${tmp}/mcmojave" checkout -q FETCH_HEAD
 
     log "installing into ${ICON_ROOT}"
     mkdir -p "$ICON_ROOT"
     # install.sh removes and rewrites each theme directory it touches, so a
     # rerun after a bumped pin replaces the old icons instead of merging.
-    (cd "${tmp}/tela" && ./install.sh "${TELA_ARGS[@]}" -d "$ICON_ROOT")
+    (cd "${tmp}/mcmojave" && ./install.sh "${MCMOJAVE_ARGS[@]}")
 
     [ -f "${THEME_DIR}/index.theme" ] || die "install.sh produced no ${THEME_DIR}"
+
+    prune_default_variant
 
     printf '%s\n' "$STAMP_VALUE" >"$STAMP"
 
