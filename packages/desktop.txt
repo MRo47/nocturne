@@ -1,1 +1,4 @@
 # One package per line. Blank lines and # comments are ignored.
+
+# Fonts: JetBrainsMono Nerd Font is not packaged for Fedora (only the
+# unpatched jetbrains-mono-fonts is). It is installed by install/fonts.sh.
