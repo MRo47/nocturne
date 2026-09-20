@@ -49,12 +49,13 @@ Then deploy the configs:
 
 ```bash
 cd ~/dev/nocturne
-stow --dir=stow --target="${HOME}" niri foot
+stow --dir=stow --target="${HOME}" niri foot noctalia fontconfig
 niri validate
+noctalia config validate
 ```
 
 Stow refuses to overwrite a real directory. Move any existing
-`~/.config/niri` or `~/.config/foot` aside first.
+`~/.config/niri`, `~/.config/foot` or `~/.config/noctalia` aside first.
 
 ## Restore an unencrypted snapshot archive
 

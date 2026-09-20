@@ -1,0 +1,34 @@
+# Palette, fonts and wallpaper. These were set through the Noctalia GUI, which
+# writes to ~/.local/state/noctalia/settings.toml (gitignored). They are
+# repeated here so a fresh machine reproduces the current look; the state file
+# still wins at runtime, so keep the two in agreement when changing either.
+
+[theme]
+source         = "custom"       # palette comes from palettes/, not a catalog
+custom_palette = "GulfGlass"    # palettes/GulfGlass.json
+mode           = "dark"         # also drives the app templates below
+shell_mode     = "dark"         # pin Noctalia itself to dark, never follow
+
+# Inert while source = "custom", kept so switching source picks up where the
+# experiments left off.
+builtin           = "Nord"
+community_palette = "One Dark Two"
+wallpaper_scheme  = "m3-rainbow"
+
+# Templates re-render on every theme change. The niri one writes
+# ~/.config/niri/noctalia.kdl, which is a stow symlink, so a palette change
+# shows up as a diff in stow/niri/.config/niri/noctalia.kdl.
+[theme.templates]
+builtin_ids   = [ "niri" ]
+community_ids = [ "zen-browser" ]
+
+[shell]
+font_family    = "Cantarell"
+app_icon_color = "on_surface_variant"
+
+# Machine-specific: the image lives outside this repo.
+[wallpaper.default]
+path = "/home/myron/Pictures/wallpapers/3fGPI.jpg"
+
+[wallpaper.monitors.eDP-1]
+path = "/home/myron/Pictures/wallpapers/3fGPI.jpg"
