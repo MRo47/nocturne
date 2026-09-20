@@ -47,7 +47,7 @@ in the session:
 | Key | Action |
 |---|---|
 | `Mod+←/→`, `Mod+H/L` | Focus column left / right |
-| `Mod+↑/↓`, `Mod+K/J` | Focus window up / down within a column |
+| `Mod+K/J` | Focus window up / down within a column |
 | `Mod+Home` / `Mod+End` | First / last column |
 | `Mod+O` | Overview |
 | `Mod+Escape` | Toggle the keyboard shortcut inhibitor |
@@ -101,6 +101,7 @@ The three large-window modes from the migration plan:
 |---|---|
 | `Mod+1`…`Mod+9` | Focus workspace by index |
 | `Mod+Ctrl+1`…`9` | Move column to workspace by index |
+| `Mod+↑/↓` | Focus workspace up / down — **owned**, taken from window focus |
 | `Mod+Page_Up/Down`, `Mod+U/I` | Focus workspace down / up |
 | `Mod+Ctrl+Page_Up/Down`, `Mod+Ctrl+U/I` | Move column to workspace |
 | `Mod+Shift+Page_Up/Down`, `Mod+Shift+U/I` | Move the workspace itself |

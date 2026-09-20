@@ -34,10 +34,11 @@ binds {
     Mod+O repeat=false { toggle-overview; }
     Mod+Q repeat=false { close-window; }
 
-    // Focus.
+    // Focus. The arrow keys move between columns and workspaces; focusing a
+    // window within a column stays on Mod+J/K.
     Mod+Left  { focus-column-left; }
-    Mod+Down  { focus-window-down; }
-    Mod+Up    { focus-window-up; }
+    Mod+Down  { focus-workspace-down; }   // owned: was focus-window-down
+    Mod+Up    { focus-workspace-up; }     // owned: was focus-window-up
     Mod+Right { focus-column-right; }
     Mod+H     { focus-column-left; }
     Mod+J     { focus-window-down; }
