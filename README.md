@@ -32,6 +32,7 @@ or touch anything else about the system; those are still done by hand.
 | `install/starship.sh` | starship v1.26.0 into `~/.local/bin`, checksum-verified |
 | `install/gtk-theme.sh` | Orchis GTK built from a pinned commit with the GulfGlass palette |
 | `install/icon-theme.sh` | McMojave-circle (blue) built from a pinned commit |
+| `install/zen-theme.sh` | Points Flatpak Zen at the palette CSS Noctalia renders |
 
 Each step script also runs on its own and takes `--dry-run` and `--force`.
 
