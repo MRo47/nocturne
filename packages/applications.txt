@@ -1,1 +1,12 @@
 # One package per line. Blank lines and # comments are ignored.
+
+# File manager. gvfs provides trash, network locations and removable media.
+# Themed by install/gtk-theme.sh (Orchis GTK, GulfGlass palette).
+nautilus
+gvfs
+
+# Builds the Orchis GTK theme from source; see install/gtk-theme.sh.
+sassc
+
+# Pillow, for theme/orchis/recolor-assets.py.
+python3-pillow
