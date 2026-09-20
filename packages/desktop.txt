@@ -2,3 +2,14 @@
 
 # Fonts: JetBrainsMono Nerd Font is not packaged for Fedora (only the
 # unpatched jetbrains-mono-fonts is). It is installed by install/fonts.sh.
+
+# fc-cache and fc-list, used by install/fonts.sh to install the Nerd Font and
+# to confirm fontconfig actually reports the family the alias points at.
+fontconfig
+
+# gsettings, which install/gtk-theme.sh and install/icon-theme.sh use to select
+# the built themes.
+glib2
+
+# Called by Tela-circle's own install.sh for every theme directory it writes.
+gtk-update-icon-cache

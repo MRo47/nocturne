@@ -207,7 +207,11 @@ GNU Stow provides a simple, inspectable mapping between the repository and the h
 ├── .gitignore
 │
 ├── install/
-│   ├── fedora.sh
+│   ├── fedora.sh           entry point; sequences the steps below and stows
+│   ├── fonts.sh            JetBrainsMono Nerd Font
+│   ├── starship.sh         bash prompt binary
+│   ├── gtk-theme.sh        Orchis GTK, GulfGlass palette
+│   ├── icon-theme.sh       Tela-circle-blue
 │   ├── services.sh
 │   └── verify.sh
 │
@@ -233,16 +237,23 @@ GNU Stow provides a simple, inspectable mapping between the repository and the h
 │   │
 │   ├── noctalia/
 │   │   └── .config/noctalia/
-│   │       ├── config.toml
-│   │       ├── bar.toml
 │   │       ├── theme.toml
-│   │       └── widgets.toml
+│   │       ├── glass.toml
+│   │       ├── session.toml
+│   │       └── palettes/
+│   │           ├── GulfGlass.json
+│   │           └── StormGlass.json
 │   │
 │   ├── foot/
 │   │   └── .config/foot/foot.ini
 │   │
-│   └── systemd-user/
-│       └── .config/systemd/user/
+│   ├── fontconfig/
+│   │   └── .config/fontconfig/conf.d/
+│   │
+│   └── bash/
+│       └── .config/
+│           ├── starship.toml
+│           └── bash/terminal-setup.sh
 │
 ├── scripts/
 │   ├── tailscale-menu
@@ -263,6 +274,7 @@ Why this layout:
 
 - `packages/` declares what is installed.
 - `install/` makes provisioning repeatable.
+- `theme/` holds the palette sources the theme builds are patched with.
 - `stow/` mirrors the final home-directory paths.
 - `host/` documents machine-specific settings without mixing them into shared defaults.
 - `docs/` records operational knowledge that is easy to forget after the system works.
@@ -653,16 +665,16 @@ noctalia msg config-reload
 
 ### Gate C
 
-- [ ] Noctalia starts once per Niri session.
-- [ ] Bar and workspace widget work on each monitor.
-- [ ] Launcher opens from the chosen binding.
-- [ ] Notifications appear and history works.
-- [ ] Clipboard panel works.
-- [ ] Volume, brightness, network and Bluetooth controls work.
-- [ ] Region screenshot works.
-- [ ] Lock screen accepts the correct password.
-- [ ] A graphical polkit prompt appears when required.
-- [ ] No duplicate notification daemon, bar or polkit agent is running.
+- [x] Noctalia starts once per Niri session.
+- [x] Bar and workspace widget work on each monitor.
+- [x] Launcher opens from the chosen binding.
+- [x] Notifications appear and history works.
+- [x] Clipboard panel works.
+- [x] Volume, brightness, network and Bluetooth controls work.
+- [x] Region screenshot works.
+- [x] Lock screen accepts the correct password.
+- [x] A graphical polkit prompt appears when required.
+- [x] No duplicate notification daemon, bar or polkit agent is running.
 
 ---
 

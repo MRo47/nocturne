@@ -1,3 +1,62 @@
 # nocturne
 
-Fedora 44 Niri + Noctalia workstation dotfiles. See plan/fedora-44-niri-noctalia-migration.md.
+Fedora 44 Niri + Noctalia workstation dotfiles.
+See [plan/fedora-44-niri-noctalia-migration.md](plan/fedora-44-niri-noctalia-migration.md) for the migration this repository comes out of.
+
+## Install on another Fedora 44 machine
+
+```bash
+sudo dnf install -y git
+git clone <this repo> ~/dev/nocturne
+cd ~/dev/nocturne
+./install/fedora.sh --dry-run    # print every action, change nothing
+./install/fedora.sh
+```
+
+`install/fedora.sh` installs the declared packages, stows the dotfiles, and
+runs the four theme steps in order. It is idempotent: a second run reports
+what is already in place and exits without changing anything.
+
+### What it covers today
+
+Appearance only. It installs DNF packages, writes inside `$HOME`, and sets two
+gsettings keys. It does **not** enable services, configure the display manager,
+or touch anything else about the system; those are still done by hand.
+
+| Step | What it does |
+|---|---|
+| packages | Installs missing entries from `packages/*.txt` with `sudo dnf` |
+| stow | Links `stow/{bash,fontconfig,foot,niri,noctalia}` into `$HOME` |
+| `~/.bashrc` | Appends the prompt hook, once, if it is not already there |
+| `install/fonts.sh` | JetBrainsMono Nerd Font v3.5.1, checksum-verified |
+| `install/starship.sh` | starship v1.26.0 into `~/.local/bin`, checksum-verified |
+| `install/gtk-theme.sh` | Orchis GTK built from a pinned commit with the GulfGlass palette |
+| `install/icon-theme.sh` | Tela-circle-blue built from a pinned commit |
+
+Each step script also runs on its own and takes `--dry-run` and `--force`.
+
+### Flags
+
+| Flag | Effect |
+|---|---|
+| `--dry-run` | Print every action, including the `dnf` command, and change nothing |
+| `--force` | Rebuild the fonts and themes even when the pins already match |
+| `--skip-packages` | Do not call `dnf` at all |
+| `--backup-conflicts` | Move unmanaged files that stow would overwrite into `~/migration-backup/nocturne-<timestamp>/` first |
+| `--allow-other-release` | Proceed on something that is not Fedora 44 |
+
+Without `--backup-conflicts`, a real file sitting where a stow link belongs
+stops the run and is listed rather than replaced.
+
+### Per-machine, not in this repository
+
+- `host/example/outputs.kdl` — copy into `stow/niri/.config/niri/conf.d/outputs.kdl` and set it from `niri msg outputs`.
+- The wallpaper path in `stow/noctalia/.config/noctalia/theme.toml`.
+- Noctalia's runtime state in `~/.local/state/noctalia/`, which is gitignored and wins over the stowed config at runtime.
+
+## Upstream pins
+
+The GTK and icon themes and the two binaries are pinned by commit or release
+tag with a checksum where upstream publishes one. Bump them deliberately:
+`install/gtk-theme.sh` also carries a palette that has to keep matching the
+SCSS variable names Orchis expects.
