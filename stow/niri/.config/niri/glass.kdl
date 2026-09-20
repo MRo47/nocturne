@@ -1,7 +1,8 @@
-// TRIAL: glass look. Included after noctalia.kdl so the palette still
-// owns the accent colors. Remove the include from config.kdl to revert.
+// Glass look: blur, shadows and rounded geometry.
+// Included after noctalia.kdl so the generated palette keeps ownership of the
+// accent colors; only non-color settings belong here.
 
-// ---- Global blur tuning: soft, slightly desaturated "storm glass" ----
+// ---- Global blur tuning ----
 blur {
     passes 3
     offset 4.0        // raise passes too if you push this higher
@@ -15,7 +16,6 @@ layout {
     focus-ring {
         on
         // Colors come from noctalia.kdl, which is regenerated per palette.
-        // Focus is shown by the unfocused-window opacity rule below instead.
     }
     border { off; }
     shadow {

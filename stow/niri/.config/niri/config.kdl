@@ -12,5 +12,4 @@ include "conf.d/binds.kdl"
 
 include "noctalia.kdl"
 
-// TRIAL: remove this line to drop the glass look.
 include "glass.kdl"
