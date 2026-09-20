@@ -9,3 +9,8 @@ include "conf.d/misc.kdl"
 include "conf.d/rules.kdl"
 include "conf.d/startup.kdl"
 include "conf.d/binds.kdl"
+
+include "noctalia.kdl"
+
+// TRIAL: remove this line to drop the glass look.
+include "glass.kdl"

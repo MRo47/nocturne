@@ -1,0 +1,67 @@
+// TRIAL: glass look. Included after noctalia.kdl so the palette still
+// owns the accent colors. Remove the include from config.kdl to revert.
+
+// ---- Global blur tuning: soft, slightly desaturated "storm glass" ----
+blur {
+    passes 3
+    offset 4.0        // raise passes too if you push this higher
+    noise 0.03        // light grain hides banding on dark gradients
+    saturation 1.15   // keep it moody, not neon
+}
+
+// ---- Window look ----
+layout {
+    gaps 14
+    focus-ring {
+        on
+        // Colors come from noctalia.kdl, which is regenerated per palette.
+        // Focus is shown by the unfocused-window opacity rule below instead.
+    }
+    border { off; }
+    shadow {
+        on
+        softness 40
+        spread 4
+        offset x=0 y=8
+        color "#05090a90"
+    }
+}
+
+window-rule {
+    geometry-corner-radius 18
+    clip-to-geometry true
+    // Real blur of whatever is behind (not just wallpaper)
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// Unfocused windows fade slightly, focused ones stay crisp
+window-rule {
+    match is-focused=false
+    opacity 0.94
+}
+
+// ---- Noctalia surfaces: true blur instead of wallpaper-only xray ----
+layer-rule {
+    match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+    background-effect {
+        xray false
+    }
+}
+
+layer-rule {
+    match namespace="noctalia-window-switcher"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// Blurred, tinted wallpaper in the overview
+// (enable the [backdrop] section in Noctalia for this)
+layer-rule {
+    match namespace="^noctalia-backdrop"
+    place-within-backdrop true
+}
