@@ -1,25 +1,11 @@
-# Lock screen, idle and calendar.
-#
-# The widget editor (`noctalia msg lockscreen-widgets-edit`) writes its result
-# to ~/.local/state/noctalia/settings.toml, which overrides this file. After
-# using it, move the numbers back here and delete the block there.
+# Lock screen and idle. After editing the widget block below, delete
+# [lockscreen_widgets] from ~/.local/state/noctalia/settings.toml -- it overrides this.
 
 [calendar]
 enabled = true
 
-# Wallpaper, blur and tint stay at Noctalia's defaults; the composition below is
-# designed to sit on the blurred wallpaper.
-
-# Circular avatar and username above a single password pill. Everything else --
-# media, weather, keyboard layout, the unlock hint, the session buttons -- is off.
-#
-# Coordinates are absolute logical pixels in eDP-1's 1536x960 space, and cx/cy
-# are each widget's CENTRE. Logical means the scale factor is already accounted
-# for, but the size is not: placement_width/placement_height only record the
-# canvas a widget was placed on, Noctalia never uses them to rescale, and there
-# is no relative form. Both the key suffix and `output` also name eDP-1. So this
-# whole block is per-host and has to be re-derived on another machine (768 is
-# width/2), the way install/display-scale.sh derives outputs.kdl.
+# Absolute logical pixels in eDP-1's 1536x960 space; cx/cy are each widget's
+# centre. Per-host: nothing here rescales for another output or size.
 [lockscreen_widgets]
 enabled        = true
 schema_version = 2
@@ -35,10 +21,8 @@ widget_order   = [
     major_interval = 4
     visible        = true
 
-    # The image is pre-cropped to a circle with transparent corners, because
-    # stickers draw a file as-is -- no radius, clip or fit setting. So the box
-    # must stay square or the circle stretches into an ellipse.
-    # Regenerate the image with install/avatar.sh.
+    # Stickers draw a file as-is, so the circle lives in the image (PNG, alpha)
+    # and the box must stay square. Regenerate with install/avatar.sh.
     [lockscreen_widgets.widget."lockscreen-avatar@eDP-1"]
     type             = "sticker"
     output           = "eDP-1"
@@ -54,10 +38,9 @@ widget_order   = [
         image_path         = "/home/myron/.config/noctalia/avatar.png"
         opacity            = 1.0
         background_opacity = 0.0
-        background_padding = 0.0   # the default insets the image inside its box
+        background_padding = 0.0   # the default insets the image in its box
 
-    # `title` is a literal: there is no {user} expansion. Zero box dimensions
-    # mean auto-size to the text.
+    # `title` is literal -- no {user} expansion. Zero box size means auto-fit.
     [lockscreen_widgets.widget."lockscreen-name@eDP-1"]
     type             = "label"
     output           = "eDP-1"
@@ -82,9 +65,8 @@ widget_order   = [
         background_padding = 15
         background_radius  = 30
 
-    # 720x82 is the login box's hard minimum, not a choice -- anything smaller
-    # is silently clamped up to it, and the floor does not move when the toggles
-    # below are turned off. Only cx/cy reposition it.
+    # 720x82 is a hard minimum -- anything smaller is clamped up to it, whatever
+    # the toggles say. Only cx/cy move it.
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     type             = "login_box"
     output           = "eDP-1"
@@ -101,33 +83,24 @@ widget_order   = [
         background_opacity    = 0.0    # no card behind the prompt
         background_color      = "surface_variant"
         background_radius     = 32.0
-
         input_radius          = 32.0   # 32 is the maximum; reads as a pill
         input_opacity         = 0.9    # raise against a light wallpaper
         center_password_text  = true
 
-        # show_unlock_hint is the "Type your password and press Enter." line.
-        # The field's own placeholder already reads "Password".
+        # show_unlock_hint is the "Type your password and press Enter." line;
+        # the field's own placeholder already reads "Password".
         show_unlock_hint      = false
         show_media            = false
         show_weather          = false
         show_keyboard_layout  = false
-
-        # Caps Lock silently eats login attempts otherwise, and the login button
-        # is the only affordance left once the hint is gone.
         show_caps_lock        = true
         show_login_button     = true
 
-        # Hides shutdown / reboot / logout / suspend here only; [shell.session]
-        # still has them for the session panel elsewhere.
+        # Hidden here only; [shell.session] still has them for the session panel.
         show_session_buttons  = false
 
-# Each behavior fires on its own timeout, counted from the last input.
-#
-# pre_action_fade_seconds is the screen dim: a fullscreen fade over that many
-# seconds before a behavior fires, doubling as the warning that the lock is
-# coming. Any input cancels it. This is Noctalia's only dimming -- there is no
-# backlight-dim behavior -- and it leaves the real backlight alone.
+# pre_action_fade_seconds is the dim: a fullscreen fade before each behavior
+# fires, cancelled by any input. It is the only dimming, and not the backlight.
 [idle]
 pre_action_fade_seconds = 5.0
 
@@ -136,11 +109,10 @@ pre_action_fade_seconds = 5.0
     action  = "lock"
     timeout = 600.0
 
-    # locked_timeout is the shorter timeout used once already locked, so the
-    # panel also goes dark a minute after locking by hand.
+    # locked_timeout applies once already locked, so locking by hand also
+    # blanks the panel after a minute.
     [idle.behavior.screen-off]
     enabled        = true
     action         = "screen_off"
     timeout        = 600.0
     locked_timeout = 60.0
-
