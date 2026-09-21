@@ -2,3 +2,9 @@
 // Do not also start waybar, mako, swaylock or another polkit agent.
 spawn-at-startup "noctalia"
 spawn-at-startup "udiskie" "--tray"
+
+// Boot layout: "code" (foot, vscode, zen) and "meetings" (chrome on Teams).
+spawn-at-startup "foot"
+spawn-at-startup "code" "--new-window"
+spawn-at-startup "flatpak" "run" "app.zen_browser.zen"
+spawn-at-startup "google-chrome-stable" "--new-window" "https://teams.microsoft.com"
