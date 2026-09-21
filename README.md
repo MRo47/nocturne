@@ -54,7 +54,7 @@ stops the run and is listed rather than replaced.
 
 ### Per-machine, not in this repository
 
-- `host/example/outputs.kdl` — copy into `stow/niri/.config/niri/conf.d/outputs.kdl` and set it from `niri msg outputs`.
+- `stow/niri/.config/niri/conf.d/outputs.kdl` — run `install/display-scale.sh` from inside a niri session; it shows each display's resolution, physical size and PPI and prompts for a scale per output. See `host/example/outputs.kdl` for the shape it produces.
 - The wallpaper path in `stow/noctalia/.config/noctalia/theme.toml`.
 - Noctalia's runtime state in `~/.local/state/noctalia/`, which is gitignored and wins over the stowed config at runtime.
 

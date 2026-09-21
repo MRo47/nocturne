@@ -28,7 +28,7 @@ layout {
 }
 
 window-rule {
-    geometry-corner-radius 10
+    geometry-corner-radius 18
     clip-to-geometry true
     // Real blur of whatever is behind (not just wallpaper)
     background-effect {

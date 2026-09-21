@@ -6,7 +6,9 @@ enabled = true
 # widgets = false hides the widget layer on the lock screen; the login box
 # below is kept so re-enabling it restores the current arrangement.
 # Coordinates are machine-specific: they are in the logical 1536x960 space of
-# eDP-1 at scale 2.0 (see stow/niri/.config/niri/conf.d/outputs.kdl).
+# eDP-1 at scale 1.25 (see stow/niri/.config/niri/conf.d/outputs.kdl). That
+# happens to match the previous machine's logical size too (3072x1920 @
+# scale 2.0), so these are unchanged.
 [lockscreen_widgets]
 enabled        = false
 schema_version = 2
