@@ -4,8 +4,9 @@ set -Eeuo pipefail
 # Reproduce this repository's look on a Fedora 44 machine.
 #
 # Scope is deliberately appearance only: fonts, the shell prompt, the GTK and
-# icon themes, and the dotfiles that drive them. It does not enable services,
-# touch the display manager, or configure anything else about the system. The
+# icon themes, and the dotfiles that drive them. The one service it enables is
+# the per-user SSH agent socket. It does not touch the display manager or
+# configure anything else about the system. The
 # only privileged action is installing the DNF packages the theming steps need,
 # and even that installs nothing that is already present.
 #
@@ -20,10 +21,10 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Deployed in this order on purpose: the configs have to be in place before the
 # steps that read them, so fonts.sh's closing fc-match resolves through the
 # fontconfig alias rather than reporting whatever the machine defaulted to.
-STOW_PACKAGES=(bash fontconfig foot niri noctalia)
+STOW_PACKAGES=(bash environment fontconfig foot niri noctalia)
 
 # Run after stow, for the same reason.
-INSTALL_STEPS=(fonts.sh starship.sh gtk-theme.sh icon-theme.sh zen-theme.sh)
+INSTALL_STEPS=(fonts.sh starship.sh gtk-theme.sh icon-theme.sh zen-theme.sh services.sh)
 
 # Matched as a substring, so an existing hook written in either the `&&` or the
 # `if` form counts as present and is not appended a second time.
@@ -219,7 +220,7 @@ main() {
 
     log "done"
     if [ "$dry_run" -eq 0 ]; then
-        note "open a new shell for the prompt, and restart GTK apps for the themes"
+        note "open a new shell for the prompt, restart GTK apps for the themes, and log out and in once for SSH_AUTH_SOCK"
     fi
 }
 
