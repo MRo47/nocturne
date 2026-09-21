@@ -1,5 +1,9 @@
 # One package per line. Blank lines and # comments are ignored.
 
+# Terminal emulator, configured by stow/foot and spawned by Mod+Return and
+# Mod+T in stow/niri/.config/niri/conf.d/binds.kdl.
+foot
+
 # File manager. gvfs provides trash, network locations and removable media.
 # Themed by install/gtk-theme.sh (Orchis GTK, GulfGlass palette) and
 # install/icon-theme.sh (McMojave-circle-blue-dark).

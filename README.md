@@ -19,13 +19,16 @@ what is already in place and exits without changing anything.
 
 ### What it covers today
 
-Appearance only. It installs DNF packages, writes inside `$HOME`, and sets two
-gsettings keys. It does **not** enable services, configure the display manager,
-or touch anything else about the system; those are still done by hand.
+The session and its appearance. It installs the DNF packages declared in
+`packages/*.txt` -- niri and Noctalia among them -- writes inside `$HOME`, and
+sets two gsettings keys. It does **not** enable services, configure the display
+manager, or touch anything else about the system; those are still done by hand.
+niri's own RPM ships `/usr/share/wayland-sessions/niri.desktop`, so the session
+turns up at the login screen without this repository touching the DM.
 
 | Step | What it does |
 |---|---|
-| packages | Installs missing entries from `packages/*.txt` with `sudo dnf` |
+| packages | Installs missing entries from `packages/*.txt` with `sudo dnf`, including niri, Noctalia, foot, fuzzel and the helpers the binds call |
 | stow | Links `stow/{bash,fontconfig,foot,niri,noctalia}` into `$HOME` |
 | `~/.bashrc` | Appends the prompt hook, once, if it is not already there |
 | `install/fonts.sh` | JetBrainsMono Nerd Font v3.5.1, checksum-verified |
