@@ -132,6 +132,9 @@ link_target_abs() {
     esac
 }
 
+# -lname filters on the link text before anything is resolved, which matters:
+# a home directory can hold tens of thousands of broken links from unrelated
+# source trees, and resolving each one costs two processes.
 stale_stow_links() {
     local link
     while IFS= read -r link; do
@@ -139,7 +142,8 @@ stale_stow_links() {
             "${REPO_DIR}/stow/"*) printf '%s\n' "$link" ;;
         esac
     done < <(find "$HOME" -xdev -maxdepth "$STALE_LINK_DEPTH" \
-                  -path "$REPO_DIR" -prune -o -xtype l -print 2>/dev/null)
+                  -path "$REPO_DIR" -prune -o \
+                  -xtype l -lname '*stow/*' -print 2>/dev/null)
 }
 
 prune_stale_links() {
