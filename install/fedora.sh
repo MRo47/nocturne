@@ -109,6 +109,56 @@ install_packages() {
     sudo dnf install -y "${missing[@]}"
 }
 
+# stow only unlinks a package while that package still exists, so deleting one
+# from stow/ strands its links in the home directory, pointing at files that are
+# no longer there. That is how ~/.config/systemd became a symlink into a stow
+# package that had been removed, which in turn stopped systemd creating
+# anything underneath it and left the SSH agent unable to be enabled.
+#
+# A broken link that resolves into this repository's stow/ directory is ours and
+# nothing else can be using it. The walk is depth-bounded because stow links sit
+# near the top of the home directory and an unbounded one would cross entire
+# source trees; the repository itself is pruned for the same reason.
+STALE_LINK_DEPTH=6
+
+# Resolve a link's target without requiring it to exist, so .. segments in the
+# relative paths stow writes are collapsed before the prefix test.
+link_target_abs() {
+    local link="$1" target
+    target="$(readlink "$link")"
+    case "$target" in
+        /*) realpath -m "$target" ;;
+        *)  realpath -m "$(dirname "$link")/${target}" ;;
+    esac
+}
+
+stale_stow_links() {
+    local link
+    while IFS= read -r link; do
+        case "$(link_target_abs "$link")" in
+            "${REPO_DIR}/stow/"*) printf '%s\n' "$link" ;;
+        esac
+    done < <(find "$HOME" -xdev -maxdepth "$STALE_LINK_DEPTH" \
+                  -path "$REPO_DIR" -prune -o -xtype l -print 2>/dev/null)
+}
+
+prune_stale_links() {
+    local stale=() link
+    mapfile -t stale < <(stale_stow_links)
+    if [ "${#stale[@]}" -eq 0 ]; then
+        log "no stale links from removed stow packages"
+        return 0
+    fi
+
+    log "removing ${#stale[@]} link(s) into stow packages that no longer exist"
+    printf '    %s\n' "${stale[@]}"
+    if [ "$dry_run" -eq 1 ]; then
+        note "would remove the paths above"
+        return 0
+    fi
+    for link in "${stale[@]}"; do rm "$link"; done
+}
+
 # Target paths that stow cannot claim because something real is already there.
 # Computed from the tree rather than parsed out of stow's output, so the answer
 # is the same whether a package is stowed per-file or as a folded directory.
@@ -215,6 +265,7 @@ main() {
         || die "stow is not installed and --skip-packages was given"
 
     install_packages
+    prune_stale_links
     deploy_stow
     ensure_bashrc_hook
     run_steps
