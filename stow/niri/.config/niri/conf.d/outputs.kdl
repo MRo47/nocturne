@@ -4,6 +4,6 @@
 
 // eDP-1: Samsung Display Corp. 0x4187, 1920x1200, 300x190mm, ~163 ppi.
 output "eDP-1" {
-    scale 2.0
+    scale 1.0
     position x=0 y=0
 }
