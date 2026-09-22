@@ -15,8 +15,8 @@ enabled        = true
 schema_version = 2
 widget_order   = [
     "lockscreen-avatar@eDP-1",
-    "lockscreen-name@eDP-1",
     "lockscreen-login-box@eDP-1",
+    "lockscreen-clock@eDP-1",
 ]
 
     # Editor-only snapping grid.
@@ -30,10 +30,10 @@ widget_order   = [
     [lockscreen_widgets.widget."lockscreen-avatar@eDP-1"]
     type             = "sticker"
     output           = "eDP-1"
-    cx               = 704.0
-    cy               = 425.0
-    box_width        = 96.0
-    box_height       = 96.0
+    cx               = 664.0
+    cy               = 360.0
+    box_width        = 208.0
+    box_height       = 176.0
     placement_width  = 1536.0
     placement_height = 960.0
     rotation         = 0.0
@@ -44,38 +44,13 @@ widget_order   = [
         background_opacity = 0.0
         background_padding = 0.0   # the default insets the image in its box
 
-    # `title` is literal -- no {user} expansion. Zero box size means auto-fit.
-    [lockscreen_widgets.widget."lockscreen-name@eDP-1"]
-    type             = "label"
-    output           = "eDP-1"
-    cx               = 828.0
-    cy               = 425.0
-    box_width        = 0.0
-    box_height       = 0.0
-    placement_width  = 1536.0
-    placement_height = 960.0
-    rotation         = 0.0
-
-        [lockscreen_widgets.widget."lockscreen-name@eDP-1".settings]
-        title              = "myron"
-        description        = ""
-        color              = "on_surface"
-        font_family        = ""
-        opacity            = 1.0
-        shadow             = true
-        background         = true
-        background_color   = "surface"
-        background_opacity = 0.9
-        background_padding = 15
-        background_radius  = 30
-
     # 720x82 is a hard minimum -- anything smaller is clamped up to it, whatever
     # the toggles say. Only cx/cy move it.
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     type             = "login_box"
     output           = "eDP-1"
-    cx               = 768.0
-    cy               = 514.0
+    cx               = 784.0
+    cy               = 519.0
     box_width        = 720.0
     box_height       = 82.0
     placement_width  = 1536.0
@@ -102,6 +77,25 @@ widget_order   = [
 
         # Hidden here only; [shell.session] still has them for the session panel.
         show_session_buttons  = false
+
+    [lockscreen_widgets.widget."lockscreen-clock@eDP-1"]
+    type             = "clock"
+    output           = "eDP-1"
+    cx               = 880.0
+    cy               = 360.0
+    box_width        = 192.0
+    box_height       = 112.0
+    placement_width  = 1536.0
+    placement_height = 960.0
+    rotation         = 0.0
+
+        [lockscreen_widgets.widget."lockscreen-clock@eDP-1".settings]
+        clock_style        = "digital"
+        color              = "on_tertiary"
+        shadow             = false
+        background         = false
+        background_opacity = 0.31
+        background_radius  = 22
 
 # pre_action_fade_seconds is the dim: a fullscreen fade before each behavior
 # fires, cancelled by any input. It is the only dimming, and not the backlight.
