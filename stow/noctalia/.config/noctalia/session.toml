@@ -1,5 +1,9 @@
-# Lock screen and idle. After editing the widget block below, delete
-# [lockscreen_widgets] from ~/.local/state/noctalia/settings.toml -- it overrides this.
+# Lock screen and idle. The settings GUI writes [lockscreen_widgets] to
+# ~/.local/state/noctalia/settings.toml, which overrides this file key by key --
+# one stale `enabled` or `widget_order` there is enough to hide everything below
+# while `noctalia config export` still lists it. install/noctalia-state.sh
+# deletes that table; run it (or install/fedora.sh) and restart Noctalia after
+# touching the GUI.
 
 [calendar]
 enabled = true

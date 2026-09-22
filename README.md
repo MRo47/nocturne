@@ -38,6 +38,7 @@ turns up at the login screen without this repository touching the DM.
 | `install/icon-theme.sh` | McMojave-circle (blue) built from a pinned commit |
 | `install/zen-theme.sh` | Points Flatpak Zen at the palette CSS Noctalia renders |
 | `install/services.sh` | Enables `gcr-ssh-agent.socket`; `stow/environment` exports `SSH_AUTH_SOCK` to match (log out and in once) |
+| `install/noctalia-state.sh` | Deletes the tables listed in it from `~/.local/state/noctalia/settings.toml`, so the handwritten `stow/noctalia` config wins (restart Noctalia after) |
 
 Each step script also runs on its own and takes `--dry-run` and `--force`.
 

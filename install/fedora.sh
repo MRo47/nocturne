@@ -24,7 +24,8 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 STOW_PACKAGES=(bash environment fontconfig foot niri noctalia)
 
 # Run after stow, for the same reason.
-INSTALL_STEPS=(fonts.sh starship.sh gtk-theme.sh icon-theme.sh zen-theme.sh services.sh)
+INSTALL_STEPS=(fonts.sh starship.sh gtk-theme.sh icon-theme.sh zen-theme.sh services.sh
+               noctalia-state.sh)
 
 # Matched as a substring, so an existing hook written in either the `&&` or the
 # `if` form counts as present and is not appended a second time.
@@ -221,6 +222,7 @@ main() {
     log "done"
     if [ "$dry_run" -eq 0 ]; then
         note "open a new shell for the prompt, restart GTK apps for the themes, and log out and in once for SSH_AUTH_SOCK"
+        note "restart Noctalia if noctalia-state.sh stripped anything; it caches its settings"
     fi
 }
 
