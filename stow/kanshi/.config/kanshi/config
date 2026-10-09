@@ -1,0 +1,18 @@
+# Output profiles, switched on hotplug by kanshi (spawned from
+# stow/niri/.config/niri/conf.d/startup.kdl). kanshi picks the profile whose
+# outputs exactly match what is connected.
+#
+# Turning eDP-1 off makes niri move all its workspaces, named ones included,
+# onto the Dell; when eDP-1 comes back niri returns them to it. Scales and
+# positions mirror stow/niri/.config/niri/conf.d/outputs.kdl.
+
+# Laptop alone.
+profile undocked {
+    output eDP-1 enable scale 1.25 position 0,0
+}
+
+# Dell connected: everything on the Dell, laptop panel off.
+profile docked {
+    output eDP-1 disable
+    output "Dell Inc. DELL P2425H 99FJ844" enable scale 1.0 position 0,0
+}

@@ -41,3 +41,8 @@ glib2
 
 # Called by McMojave-circle's own install.sh for every theme directory it writes.
 gtk-update-icon-cache
+
+# Switches output profiles on hotplug: turns the laptop panel off while the
+# external monitor is connected. Spawned from
+# stow/niri/.config/niri/conf.d/startup.kdl; profiles in stow/kanshi.
+kanshi
