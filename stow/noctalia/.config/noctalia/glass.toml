@@ -26,9 +26,9 @@ panel_overlap        = 0          # pixels an attached panel overlaps the bar; 0
 
 # Frosted "cards" behind each widget, like the city tiles in the sample
 capsule           = false
-capsule_fill      = "surface_variant"
+capsule_fill      = "surface_container"
 capsule_opacity   = 0.45
-capsule_border    = "outline"
+capsule_border    = "outline_variant"
 capsule_radius    = 18.0
 capsule_thickness = 0.72
 
