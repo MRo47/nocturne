@@ -8,8 +8,13 @@
 [calendar]
 enabled = true
 
-# Absolute logical pixels in eDP-1's 1536x960 space; cx/cy are each widget's
-# centre. Per-host: nothing here rescales for another output or size.
+# Absolute logical pixels in each output's own space; cx/cy are each widget's
+# centre. Per-host: nothing here rescales for another output or size, so every
+# output needs its own copy (eDP-1 is 1536x960; HDMI-A-1, the BenQ at scale
+# 1.2, is 2133x1200 and keeps the same offsets from centre). An output with no
+# widgets here gets Noctalia's default login box instead.
+# Widgets are keyed by connector, not monitor: the Dell on HDMI-A-1 would get
+# the BenQ's 2133x1200 placement and sit off-centre (its space is 1920x1080).
 [lockscreen_widgets]
 enabled        = true
 schema_version = 2
@@ -17,6 +22,9 @@ widget_order   = [
     "lockscreen-avatar@eDP-1",
     "lockscreen-login-box@eDP-1",
     "lockscreen-clock@eDP-1",
+    "lockscreen-avatar@HDMI-A-1",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-clock@HDMI-A-1",
 ]
 
     # Editor-only snapping grid.
@@ -60,7 +68,7 @@ widget_order   = [
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
         layout                = "regular"
         background_opacity    = 0.0    # no card behind the prompt
-        background_color      = "surface_variant"
+        background_color      = "surface_container"
         background_radius     = 32.0
         input_radius          = 32.0   # 32 is the maximum; reads as a pill
         input_opacity         = 0.9    # raise against a light wallpaper
@@ -90,6 +98,70 @@ widget_order   = [
     rotation         = 0.0
 
         [lockscreen_widgets.widget."lockscreen-clock@eDP-1".settings]
+        clock_style        = "digital"
+        color              = "on_tertiary"
+        shadow             = false
+        background         = false
+        background_opacity = 0.31
+        background_radius  = 22
+
+    # HDMI-A-1 (BenQ): the same three widgets, centre (1066.5, 600).
+    [lockscreen_widgets.widget."lockscreen-avatar@HDMI-A-1"]
+    type             = "sticker"
+    output           = "HDMI-A-1"
+    cx               = 962.5
+    cy               = 480.0
+    box_width        = 208.0
+    box_height       = 176.0
+    placement_width  = 2133.0
+    placement_height = 1200.0
+    rotation         = 0.0
+
+        [lockscreen_widgets.widget."lockscreen-avatar@HDMI-A-1".settings]
+        image_path         = "/home/myron/.config/noctalia/avatar.png"
+        opacity            = 1.0
+        background_opacity = 0.0
+        background_padding = 0.0
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    type             = "login_box"
+    output           = "HDMI-A-1"
+    cx               = 1082.5
+    cy               = 639.0
+    box_width        = 720.0
+    box_height       = 82.0
+    placement_width  = 2133.0
+    placement_height = 1200.0
+    rotation         = 0.0
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        layout                = "regular"
+        background_opacity    = 0.0
+        background_color      = "surface_container"
+        background_radius     = 32.0
+        input_radius          = 32.0
+        input_opacity         = 0.9
+        center_password_text  = true
+        show_unlock_hint      = false
+        show_media            = false
+        show_weather          = false
+        show_keyboard_layout  = false
+        show_caps_lock        = true
+        show_login_button     = true
+        show_session_buttons  = false
+
+    [lockscreen_widgets.widget."lockscreen-clock@HDMI-A-1"]
+    type             = "clock"
+    output           = "HDMI-A-1"
+    cx               = 1178.5
+    cy               = 480.0
+    box_width        = 192.0
+    box_height       = 112.0
+    placement_width  = 2133.0
+    placement_height = 1200.0
+    rotation         = 0.0
+
+        [lockscreen_widgets.widget."lockscreen-clock@HDMI-A-1".settings]
         clock_style        = "digital"
         color              = "on_tertiary"
         shadow             = false

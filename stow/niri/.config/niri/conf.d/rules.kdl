@@ -16,11 +16,11 @@ window-rule {
 // Boot layout. at-startup only matches windows opened in the first 60s,
 // so later windows open on the focused workspace as usual.
 window-rule {
-    match at-startup=true app-id=r#"^(foot|code|zen|app\.zen_browser\.zen)$"#
+    match at-startup=true app-id=r#"^(foot|code|com\.microsoft\.VSCode|zen|app\.zen_browser\.zen)$"#
     open-on-workspace "code"
 }
 window-rule {
-    match at-startup=true app-id=r#"^google-chrome$"#
+    match at-startup=true app-id=r#"^(google-chrome|io\.github\.alainm23\.planify)$"#
     open-on-workspace "meetings"
 }
 
@@ -30,7 +30,7 @@ window-rule {
     default-column-width { proportion 1.0; }
 }
 window-rule {
-    match at-startup=true app-id=r#"^code$"#
+    match at-startup=true app-id=r#"^(code|com\.microsoft\.VSCode)$"#
     default-column-width { proportion 1.0; }
 }
 window-rule {
@@ -39,5 +39,9 @@ window-rule {
 }
 window-rule {
     match at-startup=true app-id=r#"^google-chrome$"#
-    open-maximized true
+    default-column-width { proportion 0.66667; }
+}
+window-rule {
+    match at-startup=true app-id=r#"^io\.github\.alainm23\.planify$"#
+    default-column-width { proportion 0.33333; }
 }

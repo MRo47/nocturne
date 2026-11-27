@@ -4,6 +4,13 @@
 hotkey-overlay {
 }
 
+// kanshi turns eDP-1 off while an external monitor is connected, and has no
+// laptop-only profile (see stow/kanshi), so opening the lid is what brings
+// the panel back after undocking. Mod+Shift+O covers an already-open lid.
+switch-events {
+    lid-open { spawn "niri" "msg" "output" "eDP-1" "on"; }
+}
+
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 animations {

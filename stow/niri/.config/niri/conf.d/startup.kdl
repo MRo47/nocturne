@@ -2,9 +2,13 @@
 // Do not also start waybar, mako, swaylock or another polkit agent.
 spawn-at-startup "noctalia"
 spawn-at-startup "udiskie" "--tray"
+// Output profiles on hotplug (stow/kanshi): BenQ/Dell connected turns the laptop panel off.
+spawn-at-startup "kanshi"
 
-// Boot layout: "code" (foot, vscode, zen) and "meetings" (chrome on Teams).
+// Boot layout: "code" (foot, vscode, zen) and "meetings" (chrome on Teams, planify to its right).
+// Chained so the columns land in order foot | vscode | zen (new windows open right of the active column).
 spawn-at-startup "foot"
-spawn-at-startup "code" "--new-window"
-spawn-at-startup "flatpak" "run" "app.zen_browser.zen"
-spawn-at-startup "google-chrome-stable" "--new-window" "https://teams.microsoft.com"
+spawn-sh-at-startup "w() { for i in $(seq 60); do niri msg windows | grep -qE \"App ID: \\\"($1)\\\"\" && return; sleep 0.5; done; }; w foot; code --new-window; w 'code|com.microsoft.VSCode'; flatpak run app.zen_browser.zen"
+spawn-at-startup "google-chrome-stable" "--new-window" "https://teams.cloud.microsoft/" "https://outlook.cloud.microsoft/calendar/" "https://outlook.cloud.microsoft/mail/"
+// Wait for chrome so planify opens to its right (new windows open right of the active column).
+spawn-sh-at-startup "for i in $(seq 60); do niri msg windows | grep -q 'App ID: \"google-chrome\"' && break; sleep 0.5; done; flatpak run io.github.alainm23.planify"

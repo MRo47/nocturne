@@ -58,7 +58,7 @@ stops the run and is listed rather than replaced.
 
 ### Per-machine, not in this repository
 
-- `stow/niri/.config/niri/conf.d/outputs.kdl` — run `install/display-scale.sh` from inside a niri session; it shows each display's resolution, physical size and PPI and prompts for a scale per output. See `host/example/outputs.kdl` for the shape it produces.
+- `stow/niri/.config/niri/conf.d/outputs.kdl` holds this laptop's displays (panel, home BenQ, Dell); a block only applies while its output is connected. On a new monitor or machine, run `install/display-scale.sh` from inside a niri session: it shows each connected display's resolution, physical size and PPI, prompts for a scale, updates existing blocks in place and appends new ones. `stow/kanshi/.config/kanshi/config` switches between the setups on hotplug.
 - The wallpaper path in `stow/noctalia/.config/noctalia/theme.toml`.
 - Noctalia's runtime state in `~/.local/state/noctalia/`, which is gitignored and wins over the stowed config at runtime.
 
