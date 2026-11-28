@@ -1,0 +1,60 @@
+# Glass bar. Companion to stow/niri/.config/niri/glass.kdl, which supplies the
+# blur and shadows behind these surfaces.
+#
+# Noctalia reads every *.toml in this directory. GUI changes are NOT written
+# here: they land in ~/.local/state/noctalia/settings.toml (gitignored) and
+# override this file, so move anything worth keeping back into this file.
+# Apply edits with `noctalia msg config-reload`.
+
+[bar.default]
+position             = "top"
+thickness            = 38
+background_opacity   = 0.45       # low = more glass; the blur does the rest
+border               = "#d9e4ec1a"
+border_width         = 1.0        # thin hairline edge like the dashboard cards
+shadow               = true
+radius               = 18
+margin_edge          = 8          # float the bar off the screen edge
+margin_ends          = 12
+concave_edge_corners = false      # must be off for a floating bar
+padding              = 14
+widget_spacing       = 18
+font_weight          = 500
+font_scale           = 0.8        # multiplies every widget font; 1.0 is default
+reserve_space        = false      # windows run under the bar instead of being pushed down
+panel_overlap        = 0          # pixels an attached panel overlaps the bar; 0 = no seam here
+
+# Frosted "cards" behind each widget, like the city tiles in the sample
+capsule           = false
+capsule_fill      = "surface_container"
+capsule_opacity   = 0.45
+capsule_border    = "outline_variant"
+capsule_radius    = 18.0
+capsule_thickness = 0.72
+
+# Bar contents. Removed: launcher (app search), wallpaper, tray (the device
+# pill holding the display/bluetooth applets), brightness, control-center
+# (the Noctalia home button) and session (power).
+start  = [ "workspaces", "media", "taskbar" ]
+
+# auto_hide keeps the bar off screen until the pointer reaches the top edge.
+# show_on_workspace_switch also reveals it briefly on every workspace change.
+auto_hide                = true
+show_on_workspace_switch = true
+center = [ "clock" ]
+end    = [ "notifications", "clipboard", "network", "bluetooth", "volume", "battery" ]
+
+# The clock widget has no width setting, so a longer format is the only way to
+# widen it. Trim this back toward "{:%H:%M}" to shrink it again.
+[widget.clock]
+type   = "clock"
+format = "{:%a %d %b · %H:%M}"
+
+# Open windows live in the bar next to the media widget, so the dock is off.
+# Width is a budget: titles shrink to fit and drop out when too narrow.
+[widget.taskbar]
+type              = "taskbar"
+taskbar_max_width = 420.0
+
+[dock]
+enabled = false

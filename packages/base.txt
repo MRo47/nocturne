@@ -1,1 +1,21 @@
 # One package per line. Blank lines and # comments are ignored.
+#
+# Scope for now: only what install/fedora.sh itself needs to deploy the look.
+# The rest of the base system is added as the migration reaches it.
+
+# Deploys stow/ into the home directory.
+stow
+
+# Clones the pinned McMojave-circle source.
+git
+
+# Downloads the Nerd Font and the starship release, both over https.
+curl
+
+# Unpacks those two archives: the font ships a zip, starship a tar.gz.
+unzip
+tar
+
+# Not listed as a package: starship, the bash prompt stow/bash configures, is
+# not in Fedora's repositories at all. install/starship.sh fetches a pinned
+# release into ~/.local/bin instead.

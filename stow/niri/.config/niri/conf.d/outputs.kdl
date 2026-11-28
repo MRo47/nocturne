@@ -1,11 +1,31 @@
-// Machine-specific output rules. Values from `niri msg outputs`.
-// See host/example/outputs.kdl for the shape on other machines.
+// Output rules for every display this laptop uses. A block only applies while
+// its output is connected, so home, laptop-only and the Dell share this file.
+// External monitors are keyed by "make model serial" so each keeps its own
+// settings whichever port it is plugged into; the internal panel stays eDP-1.
+//
+// install/display-scale.sh updates the scale of connected outputs and appends
+// blocks for new ones; it leaves other blocks and lines (mode, focus-at-startup)
+// alone. kanshi (stow/kanshi) decides which outputs are on; keep its scales and
+// positions in step with these.
 
-// Built-in panel: Lenovo 0x8AAF, 3072x1920, 310x200 mm.
-// Scale 2.0 gives a 1536x960 logical desktop.
-// Mode is left unset on purpose: niri then picks the preferred 60 Hz mode
-// rather than the 120 Hz one, to save battery.
+// eDP-1: Lenovo Group Limited 0x8AAF, 3072x1920, 310x200mm, ~252 ppi.
 output "eDP-1" {
+    mode "3072x1920@60.000"
     scale 2.0
     position x=0 y=0
+}
+
+// Home: BenQ GW2790Q, 2560x1440, 600x340mm, ~108 ppi.
+output "PNP(BNQ) BenQ GW2790Q ET23S00784087" {
+    mode "2560x1440@100.000"
+    scale 1.2
+    position x=1536 y=0
+    focus-at-startup
+}
+
+// Dell P2425H, 1920x1080, 23.8". Mode left to niri (the preferred mode).
+output "Dell Inc. DELL P2425H 99FJ844" {
+    scale 1.0
+    position x=1536 y=0
+    focus-at-startup
 }

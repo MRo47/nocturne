@@ -1,0 +1,26 @@
+# Output profiles, switched on hotplug by kanshi (spawned from
+# stow/niri/.config/niri/conf.d/startup.kdl). kanshi picks the profile whose
+# outputs exactly match what is connected.
+#
+# Turning eDP-1 off makes niri move all its workspaces, named ones included,
+# onto the external monitor; when eDP-1 comes back niri returns them to it.
+# Scales and positions mirror stow/niri/.config/niri/conf.d/outputs.kdl.
+#
+# There is deliberately no laptop-only profile. A monitor that sleeps drops
+# off HDMI for ~2s; a laptop-only profile would turn eDP-1 on during that
+# blip and bounce every window between scales, which crashed Zen. With none,
+# kanshi leaves eDP-1 off and windows wait for the monitor to return.
+# Opening the lid turns eDP-1 back on (switch-events in niri's misc.kdl);
+# with the lid already open, Mod+Shift+O does the same (niri's binds.kdl).
+
+# Dell connected: everything on the Dell, laptop panel off.
+profile docked {
+    output eDP-1 disable
+    output "Dell Inc. DELL P2425H 99FJ844" enable scale 1.0 position 1536,0
+}
+
+# BenQ connected: everything on the BenQ, laptop panel off.
+profile benq {
+    output eDP-1 disable
+    output "PNP(BNQ) BenQ GW2790Q ET23S00784087" enable mode 2560x1440@100Hz scale 1.2 position 1536,0
+}

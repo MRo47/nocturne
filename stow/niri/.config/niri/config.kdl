@@ -9,3 +9,7 @@ include "conf.d/misc.kdl"
 include "conf.d/rules.kdl"
 include "conf.d/startup.kdl"
 include "conf.d/binds.kdl"
+
+include "noctalia.kdl"
+
+include "glass.kdl"

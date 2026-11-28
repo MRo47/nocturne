@@ -1,1 +1,53 @@
 # One package per line. Blank lines and # comments are ignored.
+
+# The session itself. Both are packaged in Fedora 44's own repositories, so
+# there is no COPR to enable. niri's RPM also ships
+# /usr/share/wayland-sessions/niri.desktop, which is what makes the session
+# selectable at the display manager -- nothing here configures the DM.
+niri
+noctalia
+
+# Spawned by the stowed niri config, so the session is incomplete without them.
+# See stow/niri/.config/niri/conf.d/startup.kdl -- tray icon for removable media.
+udiskie
+
+# The rest are spawned from stow/niri/.config/niri/conf.d/binds.kdl.
+
+# Mod+D. The fallback launcher, for when Noctalia's own one is not up.
+fuzzel
+
+# wpctl, behind the XF86Audio volume and mute keys.
+wireplumber
+
+# XF86AudioPlay / Stop / Prev / Next.
+playerctl
+
+# XF86MonBrightnessUp / Down.
+brightnessctl
+
+# Fonts: JetBrainsMono Nerd Font is not packaged for Fedora (only the
+# unpatched jetbrains-mono-fonts is). It is installed by install/fonts.sh.
+
+# The family stow/noctalia/.config/noctalia/theme.toml sets for the shell.
+abattis-cantarell-fonts
+
+# fc-cache and fc-list, used by install/fonts.sh to install the Nerd Font and
+# to confirm fontconfig actually reports the family the alias points at.
+fontconfig
+
+# gsettings, which install/icon-theme.sh uses to select the built icon theme.
+glib2
+
+# Called by McMojave-circle's own install.sh for every theme directory it writes.
+gtk-update-icon-cache
+
+# GTK3 theme. Noctalia's gtk template selects adw-gtk3-dark when it exists, and
+# adw-gtk3 reads the libadwaita colour names that template writes, so GTK3 apps
+# and dialogs (portal prompts, pinentry) take the palette instead of light
+# Adwaita. Flatpaks get the matching extension from install/flatpak-theme.sh.
+adw-gtk3-theme
+
+# Switches output profiles on hotplug: turns the laptop panel off while the
+# external monitor is connected. Spawned from
+# stow/niri/.config/niri/conf.d/startup.kdl; profiles in stow/kanshi.
+kanshi

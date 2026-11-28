@@ -1,0 +1,188 @@
+# Lock screen and idle. The settings GUI writes [lockscreen_widgets] to
+# ~/.local/state/noctalia/settings.toml, which overrides this file key by key --
+# one stale `enabled` or `widget_order` there is enough to hide everything below
+# while `noctalia config export` still lists it. install/noctalia-state.sh
+# deletes that table; run it (or install/fedora.sh) and restart Noctalia after
+# touching the GUI.
+
+[calendar]
+enabled = true
+
+# Absolute logical pixels in each output's own space; cx/cy are each widget's
+# centre. Per-host: nothing here rescales for another output or size, so every
+# output needs its own copy (eDP-1 is 1536x960; HDMI-A-1, the BenQ at scale
+# 1.2, is 2133x1200 and keeps the same offsets from centre). An output with no
+# widgets here gets Noctalia's default login box instead.
+# Widgets are keyed by connector, not monitor: the Dell on HDMI-A-1 would get
+# the BenQ's 2133x1200 placement and sit off-centre (its space is 1920x1080).
+[lockscreen_widgets]
+enabled        = true
+schema_version = 2
+widget_order   = [
+    "lockscreen-avatar@eDP-1",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-clock@eDP-1",
+    "lockscreen-avatar@HDMI-A-1",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-clock@HDMI-A-1",
+]
+
+    # Editor-only snapping grid.
+    [lockscreen_widgets.grid]
+    cell_size      = 16
+    major_interval = 4
+    visible        = true
+
+    # Stickers draw a file as-is, so the circle lives in the image (PNG, alpha)
+    # and the box must stay square. Regenerate with install/avatar.sh.
+    [lockscreen_widgets.widget."lockscreen-avatar@eDP-1"]
+    type             = "sticker"
+    output           = "eDP-1"
+    cx               = 664.0
+    cy               = 360.0
+    box_width        = 208.0
+    box_height       = 176.0
+    placement_width  = 1536.0
+    placement_height = 960.0
+    rotation         = 0.0
+
+        [lockscreen_widgets.widget."lockscreen-avatar@eDP-1".settings]
+        image_path         = "/home/myron/.config/noctalia/avatar.png"
+        opacity            = 1.0
+        background_opacity = 0.0
+        background_padding = 0.0   # the default insets the image in its box
+
+    # 720x82 is a hard minimum -- anything smaller is clamped up to it, whatever
+    # the toggles say. Only cx/cy move it.
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    type             = "login_box"
+    output           = "eDP-1"
+    cx               = 784.0
+    cy               = 519.0
+    box_width        = 720.0
+    box_height       = 82.0
+    placement_width  = 1536.0
+    placement_height = 960.0
+    rotation         = 0.0
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        layout                = "regular"
+        background_opacity    = 0.0    # no card behind the prompt
+        background_color      = "surface_container"
+        background_radius     = 32.0
+        input_radius          = 32.0   # 32 is the maximum; reads as a pill
+        input_opacity         = 0.9    # raise against a light wallpaper
+        center_password_text  = true
+
+        # show_unlock_hint is the "Type your password and press Enter." line;
+        # the field's own placeholder already reads "Password".
+        show_unlock_hint      = false
+        show_media            = false
+        show_weather          = false
+        show_keyboard_layout  = false
+        show_caps_lock        = true
+        show_login_button     = true
+
+        # Hidden here only; [shell.session] still has them for the session panel.
+        show_session_buttons  = false
+
+    [lockscreen_widgets.widget."lockscreen-clock@eDP-1"]
+    type             = "clock"
+    output           = "eDP-1"
+    cx               = 880.0
+    cy               = 360.0
+    box_width        = 192.0
+    box_height       = 112.0
+    placement_width  = 1536.0
+    placement_height = 960.0
+    rotation         = 0.0
+
+        [lockscreen_widgets.widget."lockscreen-clock@eDP-1".settings]
+        clock_style        = "digital"
+        color              = "on_tertiary"
+        shadow             = false
+        background         = false
+        background_opacity = 0.31
+        background_radius  = 22
+
+    # HDMI-A-1 (BenQ): the same three widgets, centre (1066.5, 600).
+    [lockscreen_widgets.widget."lockscreen-avatar@HDMI-A-1"]
+    type             = "sticker"
+    output           = "HDMI-A-1"
+    cx               = 962.5
+    cy               = 480.0
+    box_width        = 208.0
+    box_height       = 176.0
+    placement_width  = 2133.0
+    placement_height = 1200.0
+    rotation         = 0.0
+
+        [lockscreen_widgets.widget."lockscreen-avatar@HDMI-A-1".settings]
+        image_path         = "/home/myron/.config/noctalia/avatar.png"
+        opacity            = 1.0
+        background_opacity = 0.0
+        background_padding = 0.0
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    type             = "login_box"
+    output           = "HDMI-A-1"
+    cx               = 1082.5
+    cy               = 639.0
+    box_width        = 720.0
+    box_height       = 82.0
+    placement_width  = 2133.0
+    placement_height = 1200.0
+    rotation         = 0.0
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        layout                = "regular"
+        background_opacity    = 0.0
+        background_color      = "surface_container"
+        background_radius     = 32.0
+        input_radius          = 32.0
+        input_opacity         = 0.9
+        center_password_text  = true
+        show_unlock_hint      = false
+        show_media            = false
+        show_weather          = false
+        show_keyboard_layout  = false
+        show_caps_lock        = true
+        show_login_button     = true
+        show_session_buttons  = false
+
+    [lockscreen_widgets.widget."lockscreen-clock@HDMI-A-1"]
+    type             = "clock"
+    output           = "HDMI-A-1"
+    cx               = 1178.5
+    cy               = 480.0
+    box_width        = 192.0
+    box_height       = 112.0
+    placement_width  = 2133.0
+    placement_height = 1200.0
+    rotation         = 0.0
+
+        [lockscreen_widgets.widget."lockscreen-clock@HDMI-A-1".settings]
+        clock_style        = "digital"
+        color              = "on_tertiary"
+        shadow             = false
+        background         = false
+        background_opacity = 0.31
+        background_radius  = 22
+
+# pre_action_fade_seconds is the dim: a fullscreen fade before each behavior
+# fires, cancelled by any input. It is the only dimming, and not the backlight.
+[idle]
+pre_action_fade_seconds = 5.0
+
+    [idle.behavior.lock]
+    enabled = true
+    action  = "lock"
+    timeout = 600.0
+
+    # locked_timeout applies once already locked, so locking by hand also
+    # blanks the panel after a minute.
+    [idle.behavior.screen-off]
+    enabled        = true
+    action         = "screen_off"
+    timeout        = 600.0
+    locked_timeout = 60.0
