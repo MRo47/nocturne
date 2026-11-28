@@ -21,7 +21,7 @@ what is already in place and exits without changing anything.
 
 The session and its appearance. It installs the DNF packages declared in
 `packages/*.txt` -- niri and Noctalia among them -- writes inside `$HOME`, and
-sets two gsettings keys. The only service it enables is the per-user SSH agent
+sets one gsettings key (the icon theme). The only service it enables is the per-user SSH agent
 socket. It does **not** configure the display manager or touch anything else
 about the system; those are still done by hand.
 niri's own RPM ships `/usr/share/wayland-sessions/niri.desktop`, so the session
@@ -35,7 +35,6 @@ turns up at the login screen without this repository touching the DM.
 | `~/.bashrc` | Appends the prompt hook, once, if it is not already there |
 | `install/fonts.sh` | JetBrainsMono Nerd Font v3.5.1, checksum-verified |
 | `install/starship.sh` | starship v1.26.0 into `~/.local/bin`, checksum-verified |
-| `install/gtk-theme.sh` | Orchis GTK built from a pinned commit, recoloured to the Noctalia `custom_palette`: a hand-tuned `theme/orchis/_color-palette-<name>.scss` if there is one, else generated from the Noctalia JSON. `--palette NAME` overrides |
 | `install/icon-theme.sh` | McMojave-circle (blue) built from a pinned commit |
 | `install/zen-theme.sh` | Points Flatpak Zen at the palette CSS Noctalia renders |
 | `install/services.sh` | Enables `gcr-ssh-agent.socket`; `stow/environment` exports `SSH_AUTH_SOCK` to match (log out and in once) |
@@ -64,7 +63,10 @@ stops the run and is listed rather than replaced.
 
 ## Upstream pins
 
-The GTK and icon themes and the two binaries are pinned by commit or release
-tag with a checksum where upstream publishes one. Bump them deliberately:
-`install/gtk-theme.sh` also carries palettes (`theme/orchis/`) that have to keep matching the
-SCSS variable names Orchis expects.
+The icon theme and the two binaries are pinned by commit or release tag with
+a checksum where upstream publishes one. Bump them deliberately.
+
+GTK has no theme of its own: Noctalia's `gtk3` and `gtk4` templates (enabled in
+`stow/noctalia/.config/noctalia/theme.toml`) write the palette into
+`~/.config/gtk-{3,4}.0/noctalia.css` on every theme change, over stock
+Adwaita.

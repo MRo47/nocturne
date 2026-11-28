@@ -5,13 +5,10 @@
 foot
 
 # File manager. gvfs provides trash, network locations and removable media.
-# Themed by install/gtk-theme.sh (Orchis GTK, recoloured to the Noctalia palette) and
-# install/icon-theme.sh (McMojave-circle-blue-dark).
+# Coloured by Noctalia's gtk4 template (~/.config/gtk-4.0/noctalia.css) and
+# iconed by install/icon-theme.sh (McMojave-circle-blue-dark).
 nautilus
 gvfs
 
-# Builds the Orchis GTK theme from source; see install/gtk-theme.sh.
-sassc
-
-# Pillow, for theme/orchis/recolor-assets.py.
+# Pillow, for install/avatar.sh.
 python3-pillow

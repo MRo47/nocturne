@@ -24,7 +24,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 STOW_PACKAGES=(bash environment fontconfig foot niri noctalia)
 
 # Run after stow, for the same reason.
-INSTALL_STEPS=(fonts.sh starship.sh gtk-theme.sh icon-theme.sh zen-theme.sh services.sh
+INSTALL_STEPS=(fonts.sh starship.sh icon-theme.sh zen-theme.sh services.sh
                noctalia-state.sh)
 
 # Matched as a substring, so an existing hook written in either the `&&` or the

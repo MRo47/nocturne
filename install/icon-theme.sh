@@ -4,8 +4,7 @@ set -Eeuo pipefail
 # Install the McMojave-circle icon theme.
 #
 # Not packaged for Fedora and publishes no release artifacts, so it is
-# installed from a pinned commit using upstream's own install.sh. Same author
-# and same pattern as install/gtk-theme.sh.
+# installed from a pinned commit using upstream's own install.sh.
 #
 # The blue variant is the one this machine has always run. install.sh builds
 # the base, -light and -dark directories for it in one pass.

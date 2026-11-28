@@ -6,7 +6,7 @@
 # Deploys stow/ into the home directory.
 stow
 
-# Clones the pinned Orchis and McMojave-circle sources.
+# Clones the pinned McMojave-circle source.
 git
 
 # Downloads the Nerd Font and the starship release, both over https.
