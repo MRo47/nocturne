@@ -37,6 +37,7 @@ turns up at the login screen without this repository touching the DM.
 | `install/starship.sh` | starship v1.26.0 into `~/.local/bin`, checksum-verified |
 | `install/icon-theme.sh` | McMojave-circle (blue) built from a pinned commit |
 | `install/zen-theme.sh` | Points Flatpak Zen at the palette CSS Noctalia renders |
+| `install/flatpak-theme.sh` | Installs the `adw-gtk3-dark` Flatpak theme, removes old Orchis ones, and lets every Flatpak read `~/.config/gtk-{3,4}.0` so they get the Noctalia GTK colours |
 | `install/services.sh` | Enables `gcr-ssh-agent.socket`; `stow/environment` exports `SSH_AUTH_SOCK` to match (log out and in once) |
 | `install/noctalia-state.sh` | Deletes the tables listed in it from `~/.local/state/noctalia/settings.toml`, so the handwritten `stow/noctalia` config wins (restart Noctalia after) |
 
@@ -68,5 +69,6 @@ a checksum where upstream publishes one. Bump them deliberately.
 
 GTK has no theme of its own: Noctalia's `gtk3` and `gtk4` templates (enabled in
 `stow/noctalia/.config/noctalia/theme.toml`) write the palette into
-`~/.config/gtk-{3,4}.0/noctalia.css` on every theme change, over stock
-Adwaita.
+`~/.config/gtk-{3,4}.0/noctalia.css` on every theme change. libadwaita apps
+read it directly; GTK3 apps read it through adw-gtk3-dark, which the template
+selects as `gtk-theme`. Flatpaks get both via `install/flatpak-theme.sh`.
