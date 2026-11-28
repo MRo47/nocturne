@@ -2,8 +2,8 @@
 
 How to restore this machine from the migration USB, and how the encrypted
 secrets archive is made. For desktop failures (bad niri config, Noctalia not
-starting, portals, graphical login), see §15 of
-`plan/fedora-44-niri-noctalia-migration.md`.
+starting, portals, graphical login), see [Desktop failures](#desktop-failures)
+at the end.
 
 ## What is on the USB
 
@@ -180,3 +180,61 @@ git -C ~/dev/nocturne bundle create "$b/nocturne-repo.bundle" --all
 git -C ~/dev/nocturne bundle verify "$b/nocturne-repo.bundle"
 (cd "$b" && sha256sum *.txt *.ini *.zst *.bundle *.kdl > SHA256SUMS)
 ```
+
+## Desktop failures
+
+### Invalid niri config
+
+From a TTY:
+
+```bash
+niri validate
+git -C ~/dev/nocturne diff
+git -C ~/dev/nocturne restore stow/niri
+```
+
+### Noctalia fails
+
+niri stays usable without the shell: Mod+Return opens foot directly.
+
+```bash
+tail -n 200 ~/.cache/noctalia/noctalia.log
+noctalia msg status
+noctalia            # run in the foreground to see the error
+```
+
+### Portal failure
+
+```bash
+systemctl --user status xdg-desktop-portal.service xdg-desktop-portal-gnome.service
+journalctl --user -b -u xdg-desktop-portal.service -u xdg-desktop-portal-gnome.service
+```
+
+Log out and back into `niri-session` after changing portal packages or
+configuration.
+
+### Graphical login failure
+
+1. Switch to a TTY with `Ctrl+Alt+F3` and log in.
+2. Check the display-manager service.
+3. Run `niri validate`.
+4. Try `niri-session` by hand.
+
+### Last known good desktop
+
+Tag a commit once the desktop has been checked end to end, then return to it
+when a change breaks the session:
+
+```bash
+git -C ~/dev/nocturne tag desktop-known-good
+git -C ~/dev/nocturne switch --detach desktop-known-good
+```
+
+## Before a major niri or Noctalia update
+
+1. Commit or stash dotfile changes.
+2. Read the Fedora update notes and upstream release notes.
+3. `sudo dnf upgrade --refresh`, then `niri validate`.
+4. Log out and back in.
+5. Test the launcher, lock screen, polkit and portals, then a short
+   screen-share and a suspend/resume.

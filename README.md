@@ -1,7 +1,7 @@
 # nocturne
 
-Fedora 44 Niri + Noctalia workstation dotfiles.
-See [plan/fedora-44-niri-noctalia-migration.md](plan/fedora-44-niri-noctalia-migration.md) for the migration this repository comes out of.
+Fedora 44 Niri + Noctalia workstation dotfiles. Recovery and desktop
+troubleshooting are in [docs/recovery.md](docs/recovery.md).
 
 ## Install on another Fedora 44 machine
 
@@ -31,7 +31,7 @@ turns up at the login screen without this repository touching the DM.
 |---|---|
 | packages | Installs missing entries from `packages/*.txt` with `sudo dnf`, including niri, Noctalia, foot, fuzzel and the helpers the binds call |
 | prune | Removes broken links pointing into `stow/`, left behind when a package is deleted from the repository without being unstowed |
-| stow | Links `stow/{bash,environment,fontconfig,foot,niri,noctalia}` into `$HOME` |
+| stow | Links `stow/{bash,environment,fontconfig,foot,kanshi,niri,noctalia}` into `$HOME` |
 | `~/.bashrc` | Appends the prompt hook, once, if it is not already there |
 | `install/fonts.sh` | JetBrainsMono Nerd Font v3.5.1, checksum-verified |
 | `install/starship.sh` | starship v1.26.0 into `~/.local/bin`, checksum-verified |

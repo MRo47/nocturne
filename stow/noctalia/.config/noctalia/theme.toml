@@ -9,12 +9,6 @@ custom_palette = "IcelandGlass" # palettes/IcelandGlass.json
 mode           = "dark"         # also drives the app templates below
 shell_mode     = "dark"         # pin Noctalia itself to dark, never follow
 
-# Inert while source = "custom", kept so switching source picks up where the
-# experiments left off.
-builtin           = "Nord"
-community_palette = "One Dark Two"
-wallpaper_scheme  = "m3-rainbow"
-
 # Templates re-render on every theme change. The niri one writes
 # ~/.config/niri/noctalia.kdl, which is a stow symlink, so a palette change
 # shows up as a diff in stow/niri/.config/niri/noctalia.kdl.

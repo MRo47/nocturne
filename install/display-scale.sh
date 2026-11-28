@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 # Interactively set niri output scale(s) from live display info, instead of
-# hand-copying host/example/outputs.kdl and eyeballing a scale.
+# hand-writing output blocks and eyeballing a scale.
 #
 # For each connected output, shows its resolution and physical size (and the
 # PPI those imply), then prompts for a scale, defaulting to whatever niri is

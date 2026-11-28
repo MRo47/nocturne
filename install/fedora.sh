@@ -21,7 +21,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Deployed in this order on purpose: the configs have to be in place before the
 # steps that read them, so fonts.sh's closing fc-match resolves through the
 # fontconfig alias rather than reporting whatever the machine defaulted to.
-STOW_PACKAGES=(bash environment fontconfig foot niri noctalia)
+STOW_PACKAGES=(bash environment fontconfig foot kanshi niri noctalia)
 
 # Run after stow, for the same reason.
 INSTALL_STEPS=(fonts.sh starship.sh icon-theme.sh zen-theme.sh flatpak-theme.sh
