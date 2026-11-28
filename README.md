@@ -60,6 +60,7 @@ stops the run and is listed rather than replaced.
 
 - `stow/niri/.config/niri/conf.d/outputs.kdl` holds this laptop's displays (panel, home BenQ, Dell); a block only applies while its output is connected. On a new monitor or machine, run `install/display-scale.sh` from inside a niri session: it shows each connected display's resolution, physical size and PPI, prompts for a scale, updates existing blocks in place and appends new ones. `stow/kanshi/.config/kanshi/config` switches between the setups on hotplug.
 - The wallpaper path in `stow/noctalia/.config/noctalia/theme.toml`.
+- The lock-screen avatar, `stow/noctalia/.config/noctalia/avatar.png`. It is committed, so `install/avatar.sh` only needs running when the picture changes: it crops the account picture (or a path you pass) into a 256px circular PNG. Needs `python3-pillow`.
 - Noctalia's runtime state in `~/.local/state/noctalia/`, which is gitignored and wins over the stowed config at runtime.
 
 ## Upstream pins
