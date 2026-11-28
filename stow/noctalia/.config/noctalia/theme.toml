@@ -19,7 +19,7 @@ wallpaper_scheme  = "m3-rainbow"
 # ~/.config/niri/noctalia.kdl, which is a stow symlink, so a palette change
 # shows up as a diff in stow/niri/.config/niri/noctalia.kdl.
 [theme.templates]
-builtin_ids   = [ "niri" ]
+builtin_ids   = [ "niri", "gtk3", "gtk4" ]  # gtk*: ~/.config/gtk-{3,4}.0/noctalia.css
 community_ids = [ "zen-browser" ]
 
 [shell]
