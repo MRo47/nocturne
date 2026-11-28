@@ -5,7 +5,7 @@
 
 [theme]
 source         = "custom"       # palette comes from palettes/, not a catalog
-custom_palette = "GulfGlass"    # palettes/GulfGlass.json
+custom_palette = "IcelandGlass" # palettes/IcelandGlass.json
 mode           = "dark"         # also drives the app templates below
 shell_mode     = "dark"         # pin Noctalia itself to dark, never follow
 
