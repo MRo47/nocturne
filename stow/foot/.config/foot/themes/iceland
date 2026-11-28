@@ -1,0 +1,38 @@
+# Iceland: black volcanic sand, storm-slate sky, glacier ice.
+#
+# Copied from the IcelandGlass palette (~/.config/noctalia/palettes/IcelandGlass.json),
+# not generated from it, so a palette change leaves this file alone.
+#
+# The background is the basalt beach, and the cyan/blue pair is the ice, from the
+# deep glacier blue up to frost. Green is moss, yellow is lichen, magenta is
+# aurora, and red is the flag red softened enough to read on dark. The cursor
+# stays neutral; only the shell carries the ice accent.
+#
+# Every mid-tone clears 4.2:1 against the background and every bright clears
+# 5.9:1, except bright black (comments) at 3.8:1.
+
+[colors-dark]
+foreground=dfe7ea
+background=1c2124
+
+regular0=262d30
+regular1=d65b56
+regular2=7fa98a
+regular3=d4b46c
+regular4=6a9ccc
+regular5=a990c4
+regular6=5fb3c4
+regular7=b8c6cb
+
+bright0=6b7c82
+bright1=ef7a73
+bright2=9cc6a3
+bright3=e8cc8a
+bright4=90b9e0
+bright5=c4addb
+bright6=8fd3e0
+bright7=f2f7f8
+
+selection-foreground=f2f7f8
+selection-background=3e4a4f
+cursor=1c2124 dfe7ea
