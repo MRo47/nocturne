@@ -1,14 +1,89 @@
 # One package per line. Blank lines and # comments are ignored.
 
-# The session itself. Both are packaged in Fedora 44's own repositories, so
-# there is no COPR to enable. niri's RPM also ships
-# /usr/share/wayland-sessions/niri.desktop, which is what makes the session
-# selectable at the display manager -- nothing here configures the DM.
+# The session itself. Both are packaged in Fedora 44's own repositories.
+# niri's RPM also ships /usr/share/wayland-sessions/niri.desktop, which is what
+# the greeter lists as the session to start.
 niri
 noctalia
 
-# Spawned by the stowed niri config, so the session is incomplete without them.
-# See stow/niri/.config/niri/conf.d/startup.kdl -- tray icon for removable media.
+# X11 apps under niri. niri requires it, but it is named here so the session
+# does not depend on that staying true.
+xwayland-satellite
+
+# --- Login ---
+# greetd runs the greeter on tty1; install/greeter.sh points it at Noctalia
+# Greeter and enables it. noctalia-greeter comes from Terra (repos/terra.repo,
+# filtered to this one package); its dependencies are all Fedora's.
+greetd
+greetd-selinux
+noctalia-greeter
+
+# Login keyring. Fedora's /etc/pam.d/greetd already calls pam_gnome_keyring, so
+# the login password unlocks it. Secrets for Signal, VS Code and Chrome live here;
+# niri-portals.conf routes the Secret portal to it.
+gnome-keyring
+gnome-keyring-pam
+
+# gcr-ssh-agent, enabled by install/services.sh.
+gcr
+
+# Avatars in the greeter's user list.
+accountsservice
+
+# GPG passphrase prompts, as a GTK dialog that takes the Noctalia palette.
+pinentry-gnome3
+
+# --- Portals ---
+# /usr/share/xdg-desktop-portal/niri-portals.conf (from the niri RPM) prefers
+# gnome, then gtk. The gnome backend is what implements screencast against
+# niri's Mutter-compatible D-Bus API, so screen sharing in Chrome and Teams
+# depends on it. It needs GNOME's desktop libraries, not gnome-shell.
+xdg-desktop-portal
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+
+# --- Audio, power, monitors ---
+
+pipewire
+pipewire-pulseaudio
+pipewire-alsa
+
+# Battery and power-profile widgets in Noctalia. tuned-ppd is Fedora's
+# implementation of the power-profiles-daemon D-Bus API.
+upower
+tuned-ppd
+
+# Brightness of external monitors over DDC/CI from Noctalia.
+ddcutil
+
+# --- Toolkit glue ---
+
+# Qt apps as native Wayland clients instead of through Xwayland.
+qt6-qtwayland
+
+# gsettings needs the org.gnome.desktop.interface schema to set the icon theme
+# (install/icon-theme.sh) even with no GNOME session.
+gsettings-desktop-schemas
+
+# The pointer theme and the fallback icons every GTK app expects.
+adwaita-cursor-theme
+adwaita-icon-theme
+
+# xdg-open, which Flatpaks and terminals use to hand off links.
+xdg-utils
+
+# wl-copy / wl-paste for scripts and the terminal.
+wl-clipboard
+
+# Base font coverage: sans, serif, mono and colour emoji.
+default-fonts-core-sans
+default-fonts-core-serif
+default-fonts-core-mono
+default-fonts-core-emoji
+
+# --- Helpers the stowed niri config spawns ---
+
+# stow/niri/.config/niri/conf.d/startup.kdl -- tray icon for removable media.
 udiskie
 
 # The rest are spawned from stow/niri/.config/niri/conf.d/binds.kdl.

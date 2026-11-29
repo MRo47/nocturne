@@ -10,5 +10,16 @@ foot
 nautilus
 gvfs
 
+# Phones over MTP and SMB shares in Nautilus.
+gvfs-mtp
+gvfs-smb
+
+# VS Code, from Microsoft's repository (repos/vscode.repo). An RPM rather than
+# the Flatpak so its terminal and toolchains run on the host. Spawned at login by
+# stow/niri/.config/niri/conf.d/startup.kdl.
+code
+
+# The rest of the daily apps are Flatpaks: packages/flatpaks.list.
+
 # Pillow, for install/avatar.sh.
 python3-pillow

@@ -1,1 +1,36 @@
 # One package per line. Blank lines and # comments are ignored.
+#
+# This laptop: Lenovo, Intel Meteor Lake-P (Arc graphics, CNVi AX211 Wi-Fi and
+# Bluetooth, SOF audio). A minimal install pulls in far less firmware than
+# Workstation does, so the pieces this hardware needs are named here. Another
+# machine wants its own list; check `lspci -nn` and `lsusb`.
+
+# CPU microcode and the generic firmware blob collection.
+microcode_ctl
+linux-firmware
+
+# AX211 Wi-Fi (both driver generations); its Bluetooth half is in linux-firmware.
+iwlwifi-mld-firmware
+iwlwifi-mvm-firmware
+
+# Arc GPU firmware (GuC/HuC/DMC).
+intel-gpu-firmware
+
+# Meteor Lake audio goes through the Sound Open Firmware DSP; without these the
+# speakers and internal mic do not show up at all.
+intel-audio-firmware
+alsa-sof-firmware
+alsa-ucm
+
+# Mesa: OpenGL/EGL for niri, Vulkan for apps.
+mesa-dri-drivers
+mesa-vulkan-drivers
+
+# VA-API video decode on the host. Fedora's own build; RPM Fusion's
+# intel-media-driver adds more codecs but is not needed, because the daily apps
+# are Flatpaks that bring their own codecs and VA-API driver.
+libva-intel-media-driver
+
+# Thermal and low-power-mode daemons for Intel mobile CPUs.
+thermald
+intel-lpmd

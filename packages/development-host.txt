@@ -1,1 +1,15 @@
 # One package per line. Blank lines and # comments are ignored.
+
+# Compilers and tools used on the host, outside containers.
+gcc
+gcc-c++
+clang-tools-extra
+git-lfs
+gh
+uv
+python3-pip
+
+# Containers. Docker CE is not carried over: it needs Docker's own repository.
+# Add a repos/docker-ce.repo and docker-ce here to bring it back.
+podman
+toolbox

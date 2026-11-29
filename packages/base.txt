@@ -1,7 +1,11 @@
 # One package per line. Blank lines and # comments are ignored.
 #
-# Scope for now: only what install/fedora.sh itself needs to deploy the look.
-# The rest of the base system is added as the migration reaches it.
+# The command-line base on top of a Fedora 44 minimal install: what
+# install/fedora.sh itself needs, plus networking, Bluetooth and the tools a
+# minimal install leaves out. Most are already present on Workstation, where
+# installing them is a no-op.
+
+# --- Needed by install/fedora.sh and its steps ---
 
 # Deploys stow/ into the home directory.
 stow
@@ -16,6 +20,50 @@ curl
 unzip
 tar
 
+# install/noctalia-state.sh checks its rewrite with Python's tomllib.
+python3
+
+# The apps in packages/flatpaks.list, installed by install/flatpaks.sh.
+flatpak
+
 # Not listed as a package: starship, the bash prompt stow/bash configures, is
 # not in Fedora's repositories at all. install/starship.sh fetches a pinned
 # release into ~/.local/bin instead.
+
+# --- Restoring a machine (docs/recovery.md) ---
+
+# Decrypt and unpack the secrets archive from the USB.
+gnupg2
+zstd
+
+openssh-clients
+
+# --- Shell ---
+
+bash-completion
+vim-enhanced
+htop
+rsync
+man-db
+plocate
+
+# Creates ~/Pictures, ~/Downloads, ... on first login. niri's screenshot-path
+# (stow/niri/.config/niri/conf.d/misc.kdl) writes under ~/Pictures.
+xdg-user-dirs
+
+# --- Networking and Bluetooth ---
+# Noctalia's network and Bluetooth panels drive NetworkManager and BlueZ over
+# D-Bus; nothing else is needed for the UI.
+
+NetworkManager
+NetworkManager-wifi
+NetworkManager-bluetooth
+NetworkManager-openvpn
+NetworkManager-openconnect
+firewalld
+bluez
+
+# --- System ---
+
+# Firmware updates (UEFI, Thunderbolt, ...): fwupdmgr refresh && fwupdmgr update.
+fwupd
