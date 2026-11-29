@@ -1,0 +1,18 @@
+# /etc/greetd/config.toml, installed by install/greeter.sh.
+#
+# greetd starts Noctalia Greeter on tty1 as the greetd user (Fedora's greetd
+# RPM creates it via sysusers; Terra's noctalia-greeter RPM makes
+# /var/lib/noctalia-greeter for that same user). The greeter lists the
+# sessions in /usr/share/wayland-sessions/ and remembers the last one used,
+# so niri does not need pinning here.
+#
+# Replacing the packaged file wholesale is deliberate: Fedora's only differs in
+# the agreety command. To test a change by hand: sudo systemctl restart greetd
+# (from another TTY, as it ends the session on tty1).
+
+[terminal]
+vt = 1
+
+[default_session]
+command = "/usr/bin/noctalia-greeter-session"
+user = "greetd"

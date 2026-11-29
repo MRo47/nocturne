@@ -1,20 +1,28 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-# Reproduce this repository's look on a Fedora 44 machine.
+# Turn a Fedora 44 minimal install into this niri + Noctalia desktop, or bring
+# an existing machine in line with this repository.
 #
-# Scope is deliberately appearance only: fonts, the shell prompt, the GTK and
-# icon themes, and the dotfiles that drive them. The one service it enables is
-# the per-user SSH agent socket. It does not touch the display manager or
-# configure anything else about the system. The
-# only privileged action is installing the DNF packages the theming steps need,
-# and even that installs nothing that is already present.
+# In order:
+#   repos     third-party DNF repositories (install/repos.sh)
+#   packages  everything in packages/*.txt that is missing
+#   stow      the dotfiles in stow/, plus a hook in ~/.bashrc
+#   steps     fonts, prompt, icon theme, Flatpaks and their theming, the SSH
+#             agent socket, Noctalia state cleanup (INSTALL_STEPS below)
+#   greeter   greetd + Noctalia Greeter as the login screen (install/greeter.sh)
+#
+# System changes (repos, dnf, Flatpak remote and apps, greetd, PAM check,
+# default target) go through sudo. Nothing is started or stopped: the greeter
+# takes over on the next boot, and only if no other display manager is enabled
+# or --replace-dm is given.
 #
 # Every step is idempotent, so a second run is safe. Each step is also its own
 # script and can be run on its own; this one only sequences them and stows.
 #
 # Usage: install/fedora.sh [--dry-run] [--force] [--skip-packages]
 #                          [--backup-conflicts] [--allow-other-release]
+#                          [--replace-dm]
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
@@ -37,6 +45,7 @@ force=0
 skip_packages=0
 backup_conflicts=0
 allow_other_release=0
+replace_dm=0
 backup_dir="${HOME}/migration-backup/nocturne-$(date +%Y%m%d-%H%M%S)"
 
 log()  { printf '==> %s\n' "$*"; }
@@ -51,7 +60,8 @@ parse_args() {
             --skip-packages)       skip_packages=1 ;;
             --backup-conflicts)    backup_conflicts=1 ;;
             --allow-other-release) allow_other_release=1 ;;
-            -h|--help)             sed -n '3,17p' "$0"; exit 0 ;;
+            --replace-dm)          replace_dm=1 ;;
+            -h|--help)             sed -n '3,25p' "$0"; exit 0 ;;
             *)                     die "unknown argument: $1" ;;
         esac
         shift
@@ -276,6 +286,18 @@ run_steps() {
     done
 }
 
+# Last, so a failure anywhere above leaves the old login screen in place. Takes
+# effect on the next boot; skips while another display manager is enabled
+# unless --replace-dm was given.
+setup_greeter() {
+    local args=()
+    [ "$dry_run" -eq 0 ]    || args+=(--dry-run)
+    [ "$force" -eq 0 ]      || args+=(--force)
+    [ "$replace_dm" -eq 0 ] || args+=(--replace-dm)
+    log "running install/greeter.sh"
+    "${REPO_DIR}/install/greeter.sh" ${args[@]+"${args[@]}"}
+}
+
 main() {
     parse_args "$@"
     check_release
@@ -289,6 +311,7 @@ main() {
     deploy_stow
     ensure_bashrc_hook
     run_steps
+    setup_greeter
 
     log "done"
     if [ "$dry_run" -eq 0 ]; then

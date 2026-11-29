@@ -20,6 +20,15 @@ community_ids = [ "zen-browser" ]
 font_family    = "Cantarell"
 app_icon_color = "on_surface_variant"
 
+# Push wallpaper, palette, theme mode and font to Noctalia Greeter whenever one
+# of them changes (install/greeter.sh sets the greeter up). Each sync asks for
+# an admin password unless passwordless sync is enabled for this user:
+#   sudo noctalia-greeter passwordless-sync enable "$USER"
+# The font must be a system font for the greeter to use it; Cantarell is the
+# abattis-cantarell-fonts RPM.
+[shell.greeter_sync]
+auto_sync = true
+
 # Machine-specific: the image lives outside this repo.
 [wallpaper.default]
 path = "/home/myron/Pictures/wallpapers/3fGPI.jpg"
