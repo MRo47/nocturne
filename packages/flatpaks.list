@@ -1,0 +1,20 @@
+# One Flathub application ID per line. Blank lines and # comments are ignored.
+# Installed system-wide by install/flatpaks.sh. Not a .txt file on purpose:
+# install/fedora.sh hands every packages/*.txt to dnf.
+#
+# Only additions are managed. An app removed from this list stays installed
+# until it is uninstalled by hand.
+
+# Browser. Themed by install/zen-theme.sh from the CSS Noctalia renders.
+app.zen_browser.zen
+
+# Teams, Outlook and the calendar, opened at login on the "meetings" workspace
+# (stow/niri/.config/niri/conf.d/startup.kdl).
+com.google.Chrome
+
+# Tasks, docked to the right of Chrome on "meetings".
+io.github.alainm23.planify
+
+md.obsidian.Obsidian
+org.localsend.localsend_app
+org.signal.Signal
