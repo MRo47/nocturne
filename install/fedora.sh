@@ -79,6 +79,21 @@ read_manifests() {
     done | grep -v '^$' | sort -u
 }
 
+# repos.sh has to run before dnf, or the packages from Microsoft's and Terra's
+# repositories (code, noctalia-greeter) are not found. --skip-packages means
+# "do not touch dnf at all", so it skips this too.
+install_repos() {
+    if [ "$skip_packages" -eq 1 ]; then
+        log "skipping repositories (--skip-packages)"
+        return 0
+    fi
+    local args=()
+    [ "$dry_run" -eq 0 ] || args+=(--dry-run)
+    [ "$force" -eq 0 ]   || args+=(--force)
+    log "running install/repos.sh"
+    "${REPO_DIR}/install/repos.sh" ${args[@]+"${args[@]}"}
+}
+
 install_packages() {
     if [ "$skip_packages" -eq 1 ]; then
         log "skipping packages (--skip-packages)"
@@ -268,6 +283,7 @@ main() {
     command -v stow >/dev/null 2>&1 || [ "$skip_packages" -eq 0 ] \
         || die "stow is not installed and --skip-packages was given"
 
+    install_repos
     install_packages
     prune_stale_links
     deploy_stow

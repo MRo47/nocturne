@@ -1,0 +1,13 @@
+# Visual Studio Code, Microsoft's own RPM repository.
+# VS Code stays an RPM rather than the Flathub build so its integrated terminal,
+# debuggers and toolchains run on the host instead of inside a sandbox.
+# Installed to /etc/yum.repos.d/ by install/repos.sh.
+
+[code]
+name=Visual Studio Code
+baseurl=https://packages.microsoft.com/yumrepos/vscode
+enabled=1
+autorefresh=1
+type=rpm-md
+gpgcheck=1
+gpgkey=https://packages.microsoft.com/keys/microsoft.asc

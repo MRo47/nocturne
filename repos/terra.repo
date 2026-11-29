@@ -1,0 +1,30 @@
+# Terra (Fyra Labs), used for exactly one package: noctalia-greeter.
+#
+# Fedora's own repositories do not carry Noctalia Greeter; upstream's Fedora
+# instructions point at Terra. includepkgs limits this repository to the
+# greeter, so nothing else in Terra can ever replace a Fedora package. Every
+# one of the greeter's dependencies (greetd, wlroots 0.20, tomlplusplus, ...)
+# resolves from fedora/updates.
+#
+# TODO(fedora-greeter): drop this file and repos/keys/RPM-GPG-KEY-terra44 once
+# Fedora packages noctalia-greeter. install/repos.sh checks on every run and
+# says so when it does.
+#
+# Do not install terra-release alongside this: it ships its own
+# /etc/yum.repos.d/terra.repo without the includepkgs filter.
+#
+# The signing key is committed (repos/keys/) and installed by install/repos.sh,
+# rather than fetched at install time. It is per Fedora release: on the next
+# release, fetch https://repos.fyralabs.com/terra<N>/key.asc, check its
+# fingerprint against the RPM signatures, and commit it next to this one.
+
+[terra]
+name=Terra $releasever (noctalia-greeter only)
+metalink=https://tetsudou.fyralabs.com/metalink?repo=terra$releasever&arch=$basearch
+metadata_expire=6h
+type=rpm
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-terra$releasever
+repo_gpgcheck=0
+includepkgs=noctalia-greeter
