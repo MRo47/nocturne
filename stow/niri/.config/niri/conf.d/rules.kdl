@@ -20,7 +20,7 @@ window-rule {
     open-on-workspace "code"
 }
 window-rule {
-    match at-startup=true app-id=r#"^(google-chrome|io\.github\.alainm23\.planify)$"#
+    match at-startup=true app-id=r#"^(com\.google\.Chrome|google-chrome|io\.github\.alainm23\.planify)$"#
     open-on-workspace "meetings"
 }
 
@@ -38,7 +38,7 @@ window-rule {
     default-column-width { proportion 1.0; }
 }
 window-rule {
-    match at-startup=true app-id=r#"^google-chrome$"#
+    match at-startup=true app-id=r#"^(com\.google\.Chrome|google-chrome)$"#
     default-column-width { proportion 0.66667; }
 }
 window-rule {
