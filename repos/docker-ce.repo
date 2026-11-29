@@ -1,0 +1,11 @@
+# Docker CE, Docker's own repository. Only the stable channel; the debuginfo,
+# source, test and nightly sections of Docker's published file are left out.
+# Installed to /etc/yum.repos.d/ by install/repos.sh. Packages in
+# packages/development-host.txt.
+
+[docker-ce-stable]
+name=Docker CE Stable - $basearch
+baseurl=https://download.docker.com/linux/fedora/$releasever/$basearch/stable
+enabled=1
+gpgcheck=1
+gpgkey=https://download.docker.com/linux/fedora/gpg

@@ -6,7 +6,7 @@ set -Eeuo pipefail
 #   repos/*.repo      -> /etc/yum.repos.d/
 #   repos/keys/*      -> /etc/pki/rpm-gpg/   (keys a .repo refers to by file://)
 #
-# Currently that is Microsoft's VS Code repository and Terra, the latter
+# Currently: VS Code (Microsoft), Docker CE, Tailscale, Proton VPN, and Terra
 # filtered down to noctalia-greeter (see the comments in repos/terra.repo).
 #
 # A file is only written when its content differs. A differing file already in

@@ -9,7 +9,18 @@ gh
 uv
 python3-pip
 
-# Containers. Docker CE is not carried over: it needs Docker's own repository.
-# Add a repos/docker-ce.repo and docker-ce here to bring it back.
+# Containers. podman and toolbox from Fedora; Docker CE from Docker's own
+# repository (repos/docker-ce.repo). docker.service is not enabled by the
+# install, and nobody is added to the docker group.
 podman
 toolbox
+docker-ce
+docker-ce-cli
+containerd.io
+docker-buildx-plugin
+docker-compose-plugin
+
+# Tailscale, from its own repository (repos/tailscale.repo). tailscaled.service
+# is not enabled by the install; `sudo systemctl enable --now tailscaled` and
+# `sudo tailscale up` once.
+tailscale

@@ -1,0 +1,15 @@
+# Proton VPN, Proton's own repository. Proton's instructions install it through
+# the protonvpn-stable-release RPM, which ships nothing but this file; it is
+# carried here instead so the install needs no downloaded RPM. Same file name
+# and repo id as that package's, so the two never both end up configured.
+# Installed to /etc/yum.repos.d/ by install/repos.sh. Package in
+# packages/applications.txt.
+
+[protonvpn-fedora-stable]
+name=ProtonVPN Fedora Stable repository
+baseurl=https://repo.protonvpn.com/fedora-$releasever-stable
+enabled=1
+gpgcheck=1
+repo_gpgcheck=0
+skip_if_unavailable=true
+gpgkey=https://repo.protonvpn.com/fedora-$releasever-stable/public_key.asc

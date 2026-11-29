@@ -76,6 +76,9 @@ The machine boots to Noctalia Greeter; pick the niri session.
   `stow/niri/.config/niri/conf.d/{rules,startup}.kdl`.
 - On a new monitor, run `./install/display-scale.sh` (see
   [Per-machine](#per-machine-not-in-this-repository)).
+- Docker and Tailscale are installed but not switched on:
+  `sudo systemctl enable --now docker tailscaled`, `sudo tailscale up`, and
+  `sudo usermod -aG docker "$USER"` if docker should run without sudo.
 - Once launcher, lock screen, portals, screen sharing and suspend all work, tag
   it: `git tag desktop-known-good` ([docs/recovery.md](docs/recovery.md#last-known-good-desktop)).
 
@@ -87,8 +90,8 @@ or stopped, and the greeter takes effect on the next boot.
 
 | Step | What it does |
 |---|---|
-| `install/repos.sh` | Installs `repos/*.repo` into `/etc/yum.repos.d/` and `repos/keys/` into `/etc/pki/rpm-gpg/`: Microsoft's VS Code repo, and Terra filtered to `noctalia-greeter` only |
-| packages | Installs missing entries from `packages/*.txt` with `sudo dnf`: base system, this laptop's firmware, niri, Noctalia, greetd, portals, keyring, PipeWire, foot, Nautilus, VS Code, dev tools |
+| `install/repos.sh` | Installs `repos/*.repo` into `/etc/yum.repos.d/` and `repos/keys/` into `/etc/pki/rpm-gpg/`: VS Code, Docker CE, Tailscale, Proton VPN, and Terra filtered to `noctalia-greeter` only |
+| packages | Installs missing entries from `packages/*.txt` with `sudo dnf`: base system, this laptop's firmware, niri, Noctalia, greetd, portals, keyring, PipeWire, foot, Nautilus, VS Code, Proton VPN, Docker, Tailscale, dev tools |
 | prune | Removes broken links pointing into `stow/`, left behind when a package is deleted from the repository without being unstowed |
 | stow | Links `stow/{bash,environment,fontconfig,foot,kanshi,niri,noctalia}` into `$HOME` |
 | `~/.bashrc` | Appends the prompt hook, once, if it is not already there |
@@ -140,9 +143,10 @@ a checksum where upstream publishes one. Bump them deliberately.
 
 Noctalia Greeter comes from [Terra](https://terrapkg.com), because Fedora's own
 repositories do not carry it yet. `repos/terra.repo` limits Terra to that one
-package with `includepkgs`, and Terra's signing key for Fedora 44 is committed in
-`repos/keys/`, so on a Fedora upgrade the next release's key has to be added
-(see the comment in `repos/terra.repo`). **Once Fedora packages
+package with `includepkgs`. Terra signs each Fedora release with its own key; the
+44 and 45 keys are committed in `repos/keys/`, so a release after 45 needs its key
+added first (see the comment in `repos/terra.repo`). As of 2026-11-29 neither
+Fedora 45 nor Rawhide carries the greeter and no Fedora package review is open. **Once Fedora packages
 `noctalia-greeter`**, delete `repos/terra.repo` and `repos/keys/RPM-GPG-KEY-terra*`.
 `install/repos.sh` checks for that on every run and says so when it happens.
 

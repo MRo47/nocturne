@@ -19,6 +19,11 @@ gvfs-smb
 # stow/niri/.config/niri/conf.d/startup.kdl.
 code
 
+# Proton VPN's GTK app, CLI and daemon, from Proton's repository
+# (repos/protonvpn-stable.repo). Despite the name it needs no GNOME session; its
+# tray icon shows up in Noctalia's tray.
+proton-vpn-gnome-desktop
+
 # The rest of the daily apps are Flatpaks: packages/flatpaks.list.
 
 # Pillow, for install/avatar.sh.

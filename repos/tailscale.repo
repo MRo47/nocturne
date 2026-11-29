@@ -1,0 +1,12 @@
+# Tailscale, its own repository (not tied to the Fedora release).
+# Installed to /etc/yum.repos.d/ by install/repos.sh. Package in
+# packages/development-host.txt.
+
+[tailscale-stable]
+name=Tailscale stable
+baseurl=https://pkgs.tailscale.com/stable/fedora/$basearch
+enabled=1
+type=rpm
+repo_gpgcheck=1
+gpgcheck=1
+gpgkey=https://pkgs.tailscale.com/stable/fedora/repo.gpg
