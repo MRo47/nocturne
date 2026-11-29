@@ -2,8 +2,8 @@
 
 How to restore this machine from the migration USB, and how the encrypted
 secrets archive is made. For desktop failures (bad niri config, Noctalia not
-starting, portals, graphical login), see [Desktop failures](#desktop-failures)
-at the end.
+starting, portals, the greeter), see [Desktop failures](#desktop-failures)
+at the end. A full reinstall follows the [README](../README.md#fresh-install).
 
 ## What is on the USB
 
@@ -45,17 +45,18 @@ If git is unavailable, use the plain archive instead:
 tar -C ~/dev -xf <usb>/migration-backup/fedora-44-pre-niri/nocturne-worktree.tar.zst
 ```
 
-Then deploy the configs:
+Then deploy everything:
 
 ```bash
 cd ~/dev/nocturne
-stow --dir=stow --target="${HOME}" niri foot noctalia fontconfig
+./install/fedora.sh --dry-run
+./install/fedora.sh --backup-conflicts
 niri validate
 noctalia config validate
 ```
 
-Stow refuses to overwrite a real directory. Move any existing
-`~/.config/niri`, `~/.config/foot` or `~/.config/noctalia` aside first.
+Stow refuses to overwrite a real file or directory. `--backup-conflicts` moves
+those under `~/migration-backup/` first; without it the run stops and lists them.
 
 ## Restore an unencrypted snapshot archive
 
@@ -213,10 +214,48 @@ journalctl --user -b -u xdg-desktop-portal.service -u xdg-desktop-portal-gnome.s
 Log out and back into `niri-session` after changing portal packages or
 configuration.
 
+### Greeter failure
+
+greetd runs Noctalia Greeter on tty1 (`system/greetd/config.toml`,
+installed by `install/greeter.sh`). A black screen or a greeter that keeps
+restarting:
+
+1. Switch to a TTY with `Ctrl+Alt+F3` and log in.
+2. Read the logs. The greeter and its compositor log to the journal (syslog):
+
+   ```bash
+   systemctl status greetd.service
+   journalctl -b -u greetd.service
+   journalctl -b | grep -i noctalia-greeter
+   sudo ls -l /var/lib/noctalia-greeter    # greetd:greetd, mode 0750
+   ```
+
+3. Start niri without the greeter: `niri-session`.
+4. Fall back to greetd's own text greeter, which needs nothing from Noctalia:
+
+   ```bash
+   sudo sed -i 's|^command = .*|command = "agreety --cmd niri-session"|' /etc/greetd/config.toml
+   sudo systemctl restart greetd.service
+   ```
+
+   Rerun `./install/greeter.sh --force` to restore the Noctalia one.
+
+A wrong wallpaper or palette on the greeter is a sync problem, not a login
+one: Noctalia settings → Security → Noctalia Greeter → Sync Now.
+
+### Keyring locked after login
+
+Signal, VS Code or Chrome asking for the keyring password means PAM did not
+unlock it. `install/greeter.sh` reports whether `/etc/pam.d/greetd` calls
+`pam_gnome_keyring.so` for both `auth` and `session`, and `gnome-keyring-pam` has
+to be installed for those lines to do anything. A keyring restored from backup
+only unlocks if its password matches the current login password.
+
 ### Graphical login failure
 
 1. Switch to a TTY with `Ctrl+Alt+F3` and log in.
-2. Check the display-manager service.
+2. Check `systemctl status greetd.service`, and that
+   `readlink /etc/systemd/system/display-manager.service` points at it.
 3. Run `niri validate`.
 4. Try `niri-session` by hand.
 
