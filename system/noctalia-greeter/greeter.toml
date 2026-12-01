@@ -20,6 +20,12 @@ scheme                   = "Synced" # the palette Noctalia synced, not a built-i
 hide_logo                = true     # the lock screen has no branding
 scheme_selector_position = "hidden"
 
+# Start niri, not GNOME, unless another session is picked on the login screen.
+# The name is the session's Name= as `noctalia-greeter sessions` lists it. Set
+# here, it beats the session the greeter remembers from the last login.
+[session]
+default = "Niri"
+
 # Open on the password step, as the lock screen does. Esc goes back to the
 # user list.
 [user]
