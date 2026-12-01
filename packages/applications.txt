@@ -24,6 +24,25 @@ code
 # tray icon shows up in Noctalia's tray.
 proton-vpn-gnome-desktop
 
+# GNOME apps kept after dropping the GNOME desktop: what Nautilus opens files
+# with, and small utilities. None needs a GNOME session.
+# PDF, images, video, audio. sushi is Nautilus's space-bar preview.
+papers
+loupe
+showtime
+decibels
+sushi
+# Calculator, editor, process monitor, disks, disk usage, fonts, characters,
+# journal viewer.
+gnome-calculator
+gnome-text-editor
+gnome-system-monitor
+gnome-disk-utility
+baobab
+gnome-font-viewer
+gnome-characters
+gnome-logs
+
 # The rest of the daily apps are Flatpaks: packages/flatpaks.list.
 
 # Pillow, for install/avatar.sh.

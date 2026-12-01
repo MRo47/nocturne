@@ -103,8 +103,9 @@ brightnessctl
 # Fonts: JetBrainsMono Nerd Font is not packaged for Fedora (only the
 # unpatched jetbrains-mono-fonts is). It is installed by install/fonts.sh.
 
-# The family stow/noctalia/.config/noctalia/theme.toml sets for the shell.
-abattis-cantarell-fonts
+# The family stow/noctalia/.config/noctalia/theme.toml sets for the shell, and
+# through greeter sync for the login screen, which needs it as a system font.
+julietaula-montserrat-fonts
 
 # fc-cache and fc-list, used by install/fonts.sh to install the Nerd Font and
 # to confirm fontconfig actually reports the family the alias points at.

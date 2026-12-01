@@ -103,7 +103,7 @@ or stopped, and the greeter takes effect on the next boot.
 | `install/flatpak-theme.sh` | Installs the `adw-gtk3-dark` Flatpak theme, removes old Orchis ones, and lets every Flatpak read `~/.config/gtk-{3,4}.0` so they get the Noctalia GTK colours |
 | `install/services.sh` | Enables `gcr-ssh-agent.socket`; `stow/environment` exports `SSH_AUTH_SOCK` to match |
 | `install/noctalia-state.sh` | Deletes the tables listed in it from `~/.local/state/noctalia/settings.toml`, so the handwritten `stow/noctalia` config wins (restart Noctalia after) |
-| `install/greeter.sh` | Installs `system/greetd/config.toml`, sets up Noctalia Greeter's state, checks that `/etc/pam.d/greetd` unlocks gnome-keyring, and enables `greetd.service` and `graphical.target` |
+| `install/greeter.sh` | Installs `system/greetd/config.toml`, sets up Noctalia Greeter's state and installs `system/noctalia-greeter/greeter.toml` (niri by default, lock-screen-like layout), checks that `/etc/pam.d/greetd` unlocks gnome-keyring, and enables `greetd.service` and `graphical.target` |
 
 Each step script also runs on its own and takes `--dry-run` and `--force`.
 

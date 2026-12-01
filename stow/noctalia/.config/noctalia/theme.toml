@@ -17,7 +17,7 @@ builtin_ids   = [ "niri", "gtk3", "gtk4" ]  # gtk*: ~/.config/gtk-{3,4}.0/noctal
 community_ids = [ "zen-browser" ]
 
 [shell]
-font_family    = "Cantarell"
+font_family    = "Montserrat"
 app_icon_color = "on_surface_variant"
 # Noctalia's own Polkit authentication agent. niri starts none, and without one
 # pkexec has nowhere to ask for a password: greeter sync fails with "Error
@@ -28,8 +28,8 @@ polkit_agent   = true
 # of them changes (install/greeter.sh sets the greeter up). Each sync asks for
 # an admin password unless passwordless sync is enabled for this user:
 #   sudo noctalia-greeter passwordless-sync enable "$USER"
-# The font must be a system font for the greeter to use it; Cantarell is the
-# abattis-cantarell-fonts RPM.
+# The font must be a system font for the greeter to use it; Montserrat is the
+# julietaula-montserrat-fonts RPM.
 [shell.greeter_sync]
 auto_sync = true
 
