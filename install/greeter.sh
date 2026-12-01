@@ -7,8 +7,10 @@ set -Eeuo pipefail
 #      greetd at noctalia-greeter-session as the greetd user
 #   2. the greeter's state directory and its greeter.toml / sync.toml, via the
 #      package's own `noctalia-greeter-apply-appearance --setup-system`
-#   3. a check that Fedora's /etc/pam.d/greetd still unlocks gnome-keyring
-#   4. greetd enabled as display-manager.service, graphical.target the default
+#   3. greeter.toml replaced by system/noctalia-greeter/greeter.toml (layout
+#      close to the lock screen; the look itself comes from Noctalia's sync)
+#   4. a check that Fedora's /etc/pam.d/greetd still unlocks gnome-keyring
+#   5. greetd enabled as display-manager.service, graphical.target the default
 #
 # Upstream's setup_greeter_system.sh is not used: its PAM step adds a
 # `session required pam_systemd.so` line to /etc/pam.d/greetd, which Fedora
@@ -24,6 +26,7 @@ set -Eeuo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC_CONFIG="${REPO_DIR}/system/greetd/config.toml"
+SRC_GREETER_TOML="${REPO_DIR}/system/noctalia-greeter/greeter.toml"
 DST_CONFIG="/etc/greetd/config.toml"
 PAM_FILE="/etc/pam.d/greetd"
 GREETER_USER="greetd"
@@ -46,7 +49,7 @@ parse_args() {
             --dry-run)    dry_run=1 ;;
             --force)      force=1 ;;
             --replace-dm) replace_dm=1 ;;
-            -h|--help)    sed -n '4,23p' "$0"; exit 0 ;;
+            -h|--help)    sed -n '4,25p' "$0"; exit 0 ;;
             *)            die "unknown argument: $1" ;;
         esac
         shift
@@ -123,6 +126,27 @@ setup_state() {
     sudo env GREETER_USER="$GREETER_USER" noctalia-greeter-apply-appearance --setup-system
 }
 
+# Root only: the state directory is 0750 greetd:greetd. --setup-system's
+# default greeter.toml is kept aside the first time.
+install_greeter_toml() {
+    local dst="${STATE_DIR}/greeter.toml"
+    if [ "$dry_run" -eq 1 ]; then
+        note "would install ${dst} from ${SRC_GREETER_TOML}"
+        return 0
+    fi
+    if [ "$force" -eq 0 ] && sudo cmp -s "$SRC_GREETER_TOML" "$dst"; then
+        log "${dst} is up to date"
+        return 0
+    fi
+    if sudo test -f "$dst"; then
+        log "replacing ${dst} (old copy kept as greeter.toml.nocturne-bak-${STAMP})"
+        sudo cp -p "$dst" "${dst}.nocturne-bak-${STAMP}"
+    else
+        log "installing ${dst}"
+    fi
+    sudo install -m 0644 -o "$GREETER_USER" -g "$GREETER_USER" "$SRC_GREETER_TOML" "$dst"
+}
+
 # Fedora's file has both lines, as `-auth` / `-session` (skipped silently if the
 # module is missing, hence gnome-keyring-pam in packages/desktop.txt). Only
 # report; the file belongs to the greetd RPM.
@@ -155,10 +179,12 @@ enable_greetd() {
 main() {
     parse_args "$@"
     [ -f "$SRC_CONFIG" ] || die "no ${SRC_CONFIG}"
+    [ -f "$SRC_GREETER_TOML" ] || die "no ${SRC_GREETER_TOML}"
     require_packages
     check_display_manager
     install_config
     setup_state
+    install_greeter_toml
     check_pam
     enable_greetd
 

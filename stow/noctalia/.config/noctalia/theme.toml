@@ -19,6 +19,10 @@ community_ids = [ "zen-browser" ]
 [shell]
 font_family    = "Cantarell"
 app_icon_color = "on_surface_variant"
+# Noctalia's own Polkit authentication agent. niri starts none, and without one
+# pkexec has nowhere to ask for a password: greeter sync fails with "Error
+# creating textual authentication agent" and so do GUI admin prompts.
+polkit_agent   = true
 
 # Push wallpaper, palette, theme mode and font to Noctalia Greeter whenever one
 # of them changes (install/greeter.sh sets the greeter up). Each sync asks for
@@ -29,9 +33,13 @@ app_icon_color = "on_surface_variant"
 [shell.greeter_sync]
 auto_sync = true
 
-# Machine-specific: the image lives outside this repo.
+# Machine-specific: the images live outside this repo. Greeter sync copies each
+# monitor's wallpaper to the login screen.
 [wallpaper.default]
-path = "/home/myron/Pictures/wallpapers/3fGPI.jpg"
+path = "/home/myron/Pictures/wallpapers/v2osk-iVjKHVVmzec-unsplash.jpg"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/myron/Pictures/wallpapers/3fGPI.jpg"
+path = "/home/myron/Pictures/wallpapers/pexels-hugo-guillemard-2158157486-35536997.jpg"
+
+[wallpaper.monitors.HDMI-A-1]
+path = "/home/myron/Pictures/wallpapers/v2osk-iVjKHVVmzec-unsplash.jpg"

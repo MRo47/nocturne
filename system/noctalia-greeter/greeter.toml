@@ -1,0 +1,36 @@
+# /var/lib/noctalia-greeter/greeter.toml, installed by install/greeter.sh.
+#
+# Brings the login screen as close as the greeter allows to the Noctalia lock
+# screen (stow/noctalia/.config/noctalia/session.toml). The look itself comes
+# from Noctalia's auto-sync ([shell.greeter_sync] in theme.toml): wallpaper per
+# monitor, palette, theme mode and font land in sync.toml. So this file sets no
+# palette, font or wallpaper. Anything set here would win over sync and stop
+# following the desktop.
+#
+# The greeter has its own fixed panel. It cannot copy the lock screen's
+# free-form widget layout (avatar beside the clock, card-less pill field). The
+# avatar it shows is the AccountsService icon, the same picture install/avatar.sh
+# crops for the lock screen.
+#
+# Keys: /usr/share/doc/noctalia-greeter/configuration.md. Changes show up the
+# next time the greeter starts, which is the next logout.
+
+[appearance]
+scheme                   = "Synced" # the palette Noctalia synced, not a built-in
+hide_logo                = true     # the lock screen has no branding
+scheme_selector_position = "hidden"
+
+# Open on the password step, as the lock screen does. Esc goes back to the
+# user list.
+[user]
+default = "myron"
+
+# Above the password field, as on the lock screen. Only the size can change:
+# the font is font_family from sync, which covers all greeter text. Sizes are
+# logical pixels before scaling; the defaults are 48 and 14.
+[clock]
+position       = "above-panel"
+time_format    = "{:%H:%M}"
+date_format    = "%A, %e %B"
+time_font_size = 72
+date_font_size = 16
