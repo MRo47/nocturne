@@ -14,6 +14,13 @@ set -Eeuo pipefail
 #      name to pick light or dark) fall back to light Adwaita.
 #   2. ~/.config/gtk-{3,4}.0 is outside the sandbox, so the palette CSS needs a
 #      read-only --filesystem override, applied to every app.
+#   3. GDK_DEBUG=gl-no-fractional for every app. On a fractionally scaled output
+#      (the BenQ at 1.2) GTK 4 leaves 1px stale lines at the edges of partial
+#      redraws -- seen in Clapper on the GNOME 47 runtime, where niri's focus
+#      ring shows through them. GTK then renders at the next whole scale and
+#      niri scales it down. GDK_DEBUG is ignored by non-GTK apps. Host apps
+#      (GTK 4.22, e.g. Nautilus) never showed the lines, so this stays
+#      Flatpak-only; drop it once Flatpak runtimes ship a fixed GTK.
 #
 # Also removes Gtk3theme extensions left over from the old Orchis build, which
 # nothing selects any more.
@@ -28,6 +35,7 @@ REMOTE="flathub"
 # Stale extensions from the Orchis era. Matched by prefix.
 STALE_PREFIX="org.gtk.Gtk3theme.Orchis"
 OVERRIDES=(xdg-config/gtk-3.0:ro xdg-config/gtk-4.0:ro)
+ENV_OVERRIDE="GDK_DEBUG=gl-no-fractional"
 
 dry_run=0
 force=0
@@ -42,7 +50,7 @@ parse_args() {
         case "$1" in
             --dry-run) dry_run=1 ;;
             --force)   force=1 ;;
-            -h|--help) sed -n '3,24p' "$0"; exit 0 ;;
+            -h|--help) sed -n '3,29p' "$0"; exit 0 ;;
             *)         die "unknown argument: $1" ;;
         esac
         shift
@@ -105,8 +113,14 @@ main() {
         changed=1
     fi
 
+    if ! flatpak override --user --show 2>/dev/null | grep -qxF "$ENV_OVERRIDE"; then
+        log "setting ${ENV_OVERRIDE} for all Flatpaks"
+        run flatpak override --user --env="$ENV_OVERRIDE"
+        changed=1
+    fi
+
     if [ "$changed" -eq 0 ]; then
-        log "Flatpaks already use ${THEME_EXT} and read the Noctalia GTK CSS"
+        log "Flatpaks already use ${THEME_EXT}, read the Noctalia GTK CSS and set ${ENV_OVERRIDE}"
         return 0
     fi
     [ "$dry_run" -eq 1 ] || log "done -- restart Flatpak apps to pick it up"
