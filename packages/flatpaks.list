@@ -15,6 +15,9 @@ com.google.Chrome
 # Tasks, docked to the right of Chrome on "meetings".
 io.github.alainm23.planify
 
+# Video player
+com.github.rafostar.Clapper
+
 md.obsidian.Obsidian
 org.localsend.localsend_app
 org.signal.Signal
