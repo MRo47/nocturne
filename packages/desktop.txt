@@ -83,9 +83,6 @@ default-fonts-core-emoji
 
 # --- Helpers the stowed niri config spawns ---
 
-# stow/niri/.config/niri/conf.d/startup.kdl -- tray icon for removable media.
-udiskie
-
 # The rest are spawned from stow/niri/.config/niri/conf.d/binds.kdl.
 
 # Mod+D. The fallback launcher, for when Noctalia's own one is not up.
@@ -127,3 +124,11 @@ adw-gtk3-theme
 # external monitor is connected. Spawned from
 # stow/niri/.config/niri/conf.d/startup.kdl; profiles in stow/kanshi.
 kanshi
+
+# --- What the Noctalia plugins call (stow/noctalia/.config/noctalia/plugins.toml) ---
+# mera/localsend runs a LocalSend server in python3, makes its TLS certificate
+# with openssl and asks before accepting files through zenity.
+zenity
+openssl
+# rylos/usb-manager mounts, unlocks and powers off drives through udisks2.
+udisks2

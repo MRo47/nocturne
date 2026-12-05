@@ -1,7 +1,7 @@
 // Noctalia owns the bar, notifications, lock and launcher.
-// Do not also start waybar, mako, swaylock or another polkit agent.
+// Do not also start waybar, mako, swaylock or another polkit agent; drives are
+// mounted by its USB Manager plugin, not udiskie.
 spawn-at-startup "noctalia"
-spawn-at-startup "udiskie" "--tray"
 // Output profiles on hotplug (stow/kanshi): BenQ/Dell connected turns the laptop panel off.
 spawn-at-startup "kanshi"
 

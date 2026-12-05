@@ -1,0 +1,51 @@
+# Noctalia plugins and their bar widgets. The bar order that places the widgets
+# is in glass.toml.
+#
+# Plugins come from Noctalia's built-in sources (the official and community
+# repositories on github.com/noctalia-dev). Listing one under [plugins].enabled
+# is enough: Noctalia fetches and installs it on the next start. Plugin data
+# (World Clock zones, LocalSend's certificate) lives in
+# ~/.local/state/noctalia/plugins/data/; install/noctalia-plugins.sh seeds the
+# zones.
+#
+# What each one replaces, and what it needs (all in packages/*.txt):
+#   rylos/tailnet               Tailscale peers, exit nodes   tailscale
+#   mera/localsend              the LocalSend app             python3, openssl, zenity
+#   gitgxldf1sh/proton-wireguard  the Proton VPN GTK app      proton-vpn-cli
+#   rylos/usb-manager           udiskie                       udisks2
+#   noctalia/world_clock        --                            --
+#
+# GUI changes land in ~/.local/state/noctalia/settings.toml and win over this
+# file; copy anything worth keeping back here.
+
+[plugins]
+enabled = [
+    "rylos/tailnet",
+    "mera/localsend",
+    "gitgxldf1sh/proton-wireguard",
+    "rylos/usb-manager",
+    "noctalia/world_clock",
+]
+
+[plugin_settings."mera/localsend"]
+panel_layer     = "overlay"
+panel_placement = "attached"
+
+# Takes over udiskie's job of mounting drives as they are plugged in.
+[plugin_settings."rylos/usb-manager"]
+auto_mount = true
+
+[widget.tailnet]
+type = "rylos/tailnet:bar"
+
+[widget.localsend]
+type = "mera/localsend:widget"
+
+[widget.proton]
+type = "gitgxldf1sh/proton-wireguard:bar"
+
+[widget.usb]
+type = "rylos/usb-manager:bar"
+
+[widget.world_clock]
+type = "noctalia/world_clock:bar"

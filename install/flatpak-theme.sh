@@ -10,8 +10,8 @@ set -Eeuo pipefail
 #   1. Host themes are invisible in the sandbox. Flatpak instead loads the
 #      org.gtk.Gtk3theme.<name> extension matching the host's gtk-theme
 #      setting, so adw-gtk3-dark needs its Flathub extension. Without it,
-#      GTK3 apps (and Flutter ones such as LocalSend, which read the theme
-#      name to pick light or dark) fall back to light Adwaita.
+#      GTK3 apps (and Flutter ones, which read the theme name to pick
+#      light or dark) fall back to light Adwaita.
 #   2. ~/.config/gtk-{3,4}.0 is outside the sandbox, so the palette CSS needs a
 #      read-only --filesystem override, applied to every app.
 #   3. GDK_DEBUG=gl-no-fractional for every app. On a fractionally scaled output

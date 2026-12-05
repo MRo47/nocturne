@@ -19,10 +19,12 @@ gvfs-smb
 # stow/niri/.config/niri/conf.d/startup.kdl.
 code
 
-# Proton VPN's GTK app, CLI and daemon, from Proton's repository
-# (repos/protonvpn-stable.repo). Despite the name it needs no GNOME session; its
-# tray icon shows up in Noctalia's tray.
-proton-vpn-gnome-desktop
+# Proton VPN's CLI and daemon, from Proton's repository
+# (repos/protonvpn-stable.repo). No GTK app: the gitgxldf1sh/proton-wireguard
+# Noctalia plugin connects from the bar through this CLI. Sign in once with
+# `protonvpn signin`.
+proton-vpn-cli
+proton-vpn-daemon
 
 # GNOME apps kept after dropping the GNOME desktop: what Nautilus opens files
 # with, and small utilities. None needs a GNOME session.

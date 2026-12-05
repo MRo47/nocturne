@@ -98,11 +98,12 @@ or stopped, and the greeter takes effect on the next boot.
 | `install/fonts.sh` | JetBrainsMono Nerd Font v3.5.1, checksum-verified |
 | `install/starship.sh` | starship v1.26.0 into `~/.local/bin`, checksum-verified |
 | `install/icon-theme.sh` | McMojave-circle (blue) built from a pinned commit |
-| `install/flatpaks.sh` | Removes Fedora's filter from the Flathub remote (or adds Flathub), then installs `packages/flatpaks.list`: Zen, Chrome, Planify, Obsidian, LocalSend, Signal |
+| `install/flatpaks.sh` | Removes Fedora's filter from the Flathub remote (or adds Flathub), then installs `packages/flatpaks.list`: Zen, Chrome, Planify, Clapper, Obsidian, Signal |
 | `install/zen-theme.sh` | Points Flatpak Zen at the palette CSS Noctalia renders |
-| `install/flatpak-theme.sh` | Installs the `adw-gtk3-dark` Flatpak theme, removes old Orchis ones, and lets every Flatpak read `~/.config/gtk-{3,4}.0` so they get the Noctalia GTK colours |
+| `install/flatpak-theme.sh` | Installs the `adw-gtk3-dark` Flatpak theme, removes old Orchis ones, and lets every Flatpak read `~/.config/gtk-{3,4}.0` so they get the Noctalia GTK colours, and sets `GDK_DEBUG=gl-no-fractional` for them (stale lines at fractional scale) |
 | `install/services.sh` | Enables `gcr-ssh-agent.socket`; `stow/environment` exports `SSH_AUTH_SOCK` to match |
 | `install/noctalia-state.sh` | Deletes the tables listed in it from `~/.local/state/noctalia/settings.toml`, so the handwritten `stow/noctalia` config wins (restart Noctalia after) |
+| `install/noctalia-plugins.sh` | Seeds the World Clock plugin's zones from `system/noctalia-plugins/`; the plugins themselves are enabled in `stow/noctalia/.config/noctalia/plugins.toml` and Noctalia installs them |
 | `install/greeter.sh` | Installs `system/greetd/config.toml`, sets up Noctalia Greeter's state and installs `system/noctalia-greeter/greeter.toml` (niri by default, lock-screen-like layout), checks that `/etc/pam.d/greetd` unlocks gnome-keyring, and enables `greetd.service` and `graphical.target` |
 
 Each step script also runs on its own and takes `--dry-run` and `--force`.

@@ -34,15 +34,17 @@ capsule_thickness = 0.72
 
 # Bar contents. Removed: launcher (app search), wallpaper, tray (the device
 # pill holding the display/bluetooth applets), brightness, control-center
-# (the Noctalia home button) and session (power).
-start  = [ "workspaces", "media", "taskbar" ]
+# (the Noctalia home button), session (power) and taskbar.
+start  = [ "workspaces", "media", "ram", "cpu", "notifications" ]
 
 # auto_hide keeps the bar off screen until the pointer reaches the top edge.
 # show_on_workspace_switch also reveals it briefly on every workspace change.
 auto_hide                = true
 show_on_workspace_switch = true
-center = [ "clock" ]
-end    = [ "notifications", "clipboard", "network", "bluetooth", "volume", "battery" ]
+# world_clock, localsend, usb, proton and tailnet are plugin widgets, defined
+# in plugins.toml.
+center = [ "world_clock", "clock" ]
+end    = [ "clipboard", "localsend", "usb", "network", "proton", "bluetooth", "volume", "battery", "tailnet" ]
 
 # The clock widget has no width setting, so a longer format is the only way to
 # widen it. Trim this back toward "{:%H:%M}" to shrink it again.

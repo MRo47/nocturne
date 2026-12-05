@@ -9,7 +9,8 @@ set -Eeuo pipefail
 #   packages  everything in packages/*.txt that is missing
 #   stow      the dotfiles in stow/, plus a hook in ~/.bashrc
 #   steps     fonts, prompt, icon theme, Flatpaks and their theming, the SSH
-#             agent socket, Noctalia state cleanup (INSTALL_STEPS below)
+#             agent socket, Noctalia state cleanup and plugin data
+#             (INSTALL_STEPS below)
 #   greeter   greetd + Noctalia Greeter as the login screen (install/greeter.sh)
 #
 # System changes (repos, dnf, Flatpak remote and apps, greetd, PAM check,
@@ -33,7 +34,7 @@ STOW_PACKAGES=(bash environment fontconfig foot kanshi niri noctalia)
 
 # Run after stow, for the same reason.
 INSTALL_STEPS=(fonts.sh starship.sh icon-theme.sh flatpaks.sh zen-theme.sh flatpak-theme.sh
-               services.sh noctalia-state.sh)
+               services.sh noctalia-state.sh noctalia-plugins.sh)
 
 # Matched as a substring, so an existing hook written in either the `&&` or the
 # `if` form counts as present and is not appended a second time.
