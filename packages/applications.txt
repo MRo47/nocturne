@@ -34,16 +34,13 @@ papers
 loupe
 decibels
 sushi
-# Calculator, editor, process monitor, disks, disk usage, fonts, characters,
-# journal viewer.
+# Calculator, process monitor, disks, disk usage, fonts, characters, journal
+# viewer. No gnome-text-editor: quick notes are the noctalia/notes bar plugin
+# and real editing is VS Code.
 gnome-calculator
-gnome-text-editor
-gnome-system-monitor
 gnome-disk-utility
 baobab
-gnome-font-viewer
 gnome-characters
-gnome-logs
 
 # The rest of the daily apps are Flatpaks: packages/flatpaks.list.
 
