@@ -5,11 +5,11 @@ spawn-at-startup "noctalia"
 // Output profiles on hotplug (stow/kanshi): BenQ/Dell connected turns the laptop panel off.
 spawn-at-startup "kanshi"
 
-// Boot layout: "code" (foot, vscode, zen) and "meetings" (chrome on Teams, planify to its right).
+// Boot layout: "code" (foot, vscode, zen) and "meetings" (chrome on Teams, planify, work-logger).
 // Chained so the columns land in order foot | vscode | zen (new windows open right of the active column).
 spawn-at-startup "foot"
 spawn-sh-at-startup "w() { for i in $(seq 60); do niri msg windows | grep -qE \"App ID: \\\"($1)\\\"\" && return; sleep 0.5; done; }; w foot; code --new-window; w 'code|com.microsoft.VSCode'; flatpak run app.zen_browser.zen"
 // Chrome is the Flathub build (packages/flatpaks.list); VS Code above is the RPM.
 spawn-at-startup "flatpak" "run" "com.google.Chrome" "--new-window" "https://teams.cloud.microsoft/" "https://outlook.cloud.microsoft/calendar/" "https://outlook.cloud.microsoft/mail/"
-// Wait for chrome so planify opens to its right (new windows open right of the active column).
-spawn-sh-at-startup "for i in $(seq 60); do niri msg windows | grep -qE 'App ID: \"(com.google.Chrome|google-chrome)\"' && break; sleep 0.5; done; flatpak run io.github.alainm23.planify"
+// Chained so the columns land in order chrome | planify | work-logger (new windows open right of the active column).
+spawn-sh-at-startup "w() { for i in $(seq 60); do niri msg windows | grep -qE \"App ID: \\\"($1)\\\"\" && return; sleep 0.5; done; }; w 'com.google.Chrome|google-chrome'; flatpak run io.github.alainm23.planify & w 'io.github.alainm23.planify'; ~/.local/bin/work-logger"

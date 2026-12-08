@@ -20,28 +20,12 @@ window-rule {
     open-on-workspace "code"
 }
 window-rule {
-    match at-startup=true app-id=r#"^(com\.google\.Chrome|google-chrome|io\.github\.alainm23\.planify)$"#
+    match at-startup=true app-id=r#"^(com\.google\.Chrome|google-chrome|io\.github\.alainm23\.planify|work-logger)$"#
     open-on-workspace "meetings"
 }
 
-// Boot sizes (fractions of the screen width). Only for windows opened at startup.
+// Boot size: every window opened at startup fills the screen width.
 window-rule {
-    match at-startup=true app-id=r#"^foot$"#
+    match at-startup=true
     default-column-width { proportion 1.0; }
-}
-window-rule {
-    match at-startup=true app-id=r#"^(code|com\.microsoft\.VSCode)$"#
-    default-column-width { proportion 1.0; }
-}
-window-rule {
-    match at-startup=true app-id=r#"^(zen|app\.zen_browser\.zen)$"#
-    default-column-width { proportion 1.0; }
-}
-window-rule {
-    match at-startup=true app-id=r#"^(com\.google\.Chrome|google-chrome)$"#
-    default-column-width { proportion 0.66667; }
-}
-window-rule {
-    match at-startup=true app-id=r#"^io\.github\.alainm23\.planify$"#
-    default-column-width { proportion 0.33333; }
 }
