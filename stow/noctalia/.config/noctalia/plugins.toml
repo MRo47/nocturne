@@ -14,6 +14,7 @@
 #   gitgxldf1sh/proton-wireguard  the Proton VPN GTK app      proton-vpn-cli
 #   rylos/usb-manager           udiskie                       udisks2
 #   noctalia/world_clock        --                            --
+#   noctalia/notes              --                            --
 #
 # GUI changes land in ~/.local/state/noctalia/settings.toml and win over this
 # file; copy anything worth keeping back here.
@@ -25,6 +26,7 @@ enabled = [
     "gitgxldf1sh/proton-wireguard",
     "rylos/usb-manager",
     "noctalia/world_clock",
+    "noctalia/notes",
 ]
 
 [plugin_settings."mera/localsend"]
@@ -49,3 +51,6 @@ type = "rylos/usb-manager:bar"
 
 [widget.world_clock]
 type = "noctalia/world_clock:bar"
+
+[widget.notes]
+type = "noctalia/notes:notes"
