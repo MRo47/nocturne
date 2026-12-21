@@ -8,6 +8,15 @@
 [calendar]
 enabled = true
 
+# The control center's calendar shows the month only, no events card.
+[control_center.calendar]
+show_events_card = false
+
+# Low-battery warning for the laptop and for every device UPower reports
+# (mouse, headset); per-device overrides go under [battery.device."<path>"].
+[battery]
+warning_threshold = 20
+
 # Absolute logical pixels in each output's own space; cx/cy are each widget's
 # centre. Per-host: nothing here rescales for another output or size, so every
 # output needs its own copy (eDP-1 is 1536x960; HDMI-A-1, the BenQ at scale
