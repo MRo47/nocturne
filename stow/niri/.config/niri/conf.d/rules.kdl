@@ -29,3 +29,15 @@ window-rule {
     match at-startup=true
     default-column-width { proportion 1.0; }
 }
+
+// Keyring password prompt: float on top and take focus.
+window-rule {
+    match app-id=r#"^(gcr-prompter|org\.gnome\.keyring\.SystemPrompter)$"#
+    open-floating true
+    open-focused true
+    default-column-width {}
+}
+window-rule {
+    match at-startup=true app-id=r#"^(gcr-prompter|org\.gnome\.keyring\.SystemPrompter)$"#
+    open-on-workspace "code"
+}
